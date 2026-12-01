@@ -1,0 +1,2650 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Жан Жылуы — Психологиялық қолдау және әдістемелік платформасы</title>
+    <!-- Қазақ тіліне оңтайландырылған қаріптер -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Nunito', 'sans-serif'],
+                        display: ['Montserrat', 'Nunito', 'sans-serif'],
+                    },
+                    colors: {
+                        sage: {
+                            50: '#F2F8F3',
+                            100: '#E8F3EA',
+                            200: '#CFE6D4',
+                            300: '#A3CFA9',
+                            500: '#437742',
+                            600: '#2E6F40',
+                            700: '#245832',
+                            800: '#1B4326',
+                        },
+                        beige: {
+                            50: '#FCFBF8',
+                            100: '#F9F7F2',
+                            200: '#EFECE3',
+                            300: '#E0DACB',
+                        },
+                        blush: {
+                            50: '#FDF7F8',
+                            100: '#F6E8EA',
+                            200: '#EBC7CD',
+                            300: '#D98290',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --font-scale: 1;
+            --line-height-base: 1.6;
+            --letter-spacing-base: 0em;
+        }
+
+        html {
+            font-size: calc(16px * var(--font-scale));
+            scroll-behavior: smooth;
+        }
+
+        body {
+            line-height: var(--line-height-base);
+            letter-spacing: var(--letter-spacing-base);
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        /* Мәтін аралығын кеңейту режимі */
+        body.wide-spacing {
+            --line-height-base: 2.05;
+            --letter-spacing-base: 0.06em;
+        }
+
+        /* Жоғары контраст режимі */
+        html.high-contrast body {
+            background-color: #000000 !important;
+            color: #FFFF00 !important;
+        }
+        html.high-contrast .card-surface,
+        html.high-contrast header,
+        html.high-contrast footer,
+        html.high-contrast input,
+        html.high-contrast textarea,
+        html.high-contrast select {
+            background-color: #000000 !important;
+            color: #FFFF00 !important;
+            border: 2px solid #FFFF00 !important;
+            box-shadow: none !important;
+        }
+        html.high-contrast button,
+        html.high-contrast .btn-primary {
+            background-color: #FFFF00 !important;
+            color: #000000 !important;
+            border: 2px solid #FFFFFF !important;
+            font-weight: 800 !important;
+        }
+
+        /* Карточка стилі */
+        .card-surface {
+            border-radius: 22px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-3px);
+        }
+
+        /* Медитация тыныс алу анимациясы */
+        .breath-circle {
+            transition: transform 4s ease-in-out, background-color 1s ease;
+        }
+        .breath-inhale {
+            transform: scale(1.42);
+        }
+        .breath-hold {
+            transform: scale(1.42);
+        }
+        .breath-exhale {
+            transform: scale(0.95);
+        }
+
+        /* Скроллбар */
+        ::-webkit-scrollbar {
+            width: 7px;
+            height: 7px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F9F7F2;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #A3CFA9;
+            border-radius: 9999px;
+        }
+        .dark ::-webkit-scrollbar-track {
+            background: #1E2420;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #2E6F40;
+        }
+
+        /* Басып шығару (PDF) режимі */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #print-area, #print-area * {
+                visibility: visible;
+            }
+            #print-area {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                background: white !important;
+                color: black !important;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-beige-100 text-slate-800 dark:bg-slate-900 dark:text-slate-100 min-h-screen flex flex-col selection:bg-sage-200 selection:text-sage-800">
+
+    <!-- ХАБАРЛАМА (TOAST) КОНТЕЙНЕРІ -->
+    <div id="toast-container" class="fixed top-20 right-4 z-[100] flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
+
+    <!-- ИНКЛЮЗИЯ ЖӘНЕ ҚОЛЖЕТІМДІЛІК ПАНЕЛІ -->
+    <div class="bg-sage-700 dark:bg-slate-950 text-white text-xs sm:text-sm py-2 px-3 sm:px-6 border-b border-sage-600/40 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 font-medium">
+                <i data-lucide="accessibility" class="w-4 h-4 text-sage-200 shrink-0"></i>
+                <span class="hidden md:inline">Инклюзия және қолжетімділік:</span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                <div class="inline-flex items-center bg-sage-800/80 dark:bg-slate-800 rounded-xl p-0.5 border border-sage-500/30" role="group" aria-label="Қаріп өлшемі">
+                    <button onclick="setFontScale(0.9)" class="px-2 py-1 rounded-lg hover:bg-sage-600 transition font-bold" title="Қаріпті кішірейту">A-</button>
+                    <button onclick="setFontScale(1.0)" class="px-2 py-1 rounded-lg hover:bg-sage-600 transition font-bold" title="Қалыпты қаріп">A</button>
+                    <button onclick="setFontScale(1.2)" class="px-2 py-1 rounded-lg hover:bg-sage-600 transition font-bold" title="Қаріпті үлкейту">A+</button>
+                </div>
+
+                <button onclick="toggleSpacing()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-sage-800/80 dark:bg-slate-800 hover:bg-sage-600 border border-sage-500/30 transition" title="Мәтін аралығын кеңейту">
+                    <i data-lucide="align-justify" class="w-3.5 h-3.5"></i>
+                    <span class="hidden sm:inline">Аралық</span>
+                </button>
+
+                <button onclick="toggleHighContrast()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-sage-800/80 dark:bg-slate-800 hover:bg-sage-600 border border-sage-500/30 transition" title="Жоғары контраст">
+                    <i data-lucide="contrast" class="w-3.5 h-3.5"></i>
+                    <span class="hidden sm:inline">Контраст</span>
+                </button>
+
+                <button onclick="toggleDarkMode()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-sage-800/80 dark:bg-slate-800 hover:bg-sage-600 border border-sage-500/30 transition" title="Қараңғы режим">
+                    <i data-lucide="moon" class="w-3.5 h-3.5"></i>
+                    <span class="hidden sm:inline" id="dark-label">Түнгі режим</span>
+                </button>
+
+                <button onclick="toggleSpeakPage()" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-blush-200 text-slate-900 hover:bg-blush-100 font-semibold transition" title="Мәтінді дауыстап оқу">
+                    <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+                    <span id="tts-label">Дауыстап оқу</span>
+                </button>
+
+                <button onclick="openVoiceNoteModal()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-sage-500 hover:bg-sage-400 text-white font-semibold transition" title="Дауысты мәтінге айналдыру">
+                    <i data-lucide="mic" class="w-3.5 h-3.5"></i>
+                    <span class="hidden md:inline">Дауыспен жазу</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- НЕГІЗГІ НАВИГАЦИЯ -->
+    <header class="bg-white/95 dark:bg-slate-800/95 backdrop-blur-md border-b border-beige-200 dark:border-slate-700 sticky top-[41px] z-40 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3">
+            <div class="flex items-center justify-between gap-4">
+                <button onclick="navigateTo('home')" class="flex items-center gap-3 text-left group focus:outline-none">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-sage-600 to-sage-500 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition">
+                        <i data-lucide="heart-handshake" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <span class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-sage-600 dark:text-sage-300 block leading-none">ЖАН ЖЫЛУЫ</span>
+                        <span class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium">Психологиялық қолдау платформасы</span>
+                    </div>
+                </button>
+
+                <nav class="hidden xl:flex items-center gap-1" aria-label="Негізгі мәзір">
+                    <button onclick="navigateTo('home')" data-nav="home" class="nav-btn px-3 py-2 rounded-xl text-sm font-semibold transition">Басты бет</button>
+                    <button onclick="navigateTo('prevention')" data-nav="prevention" class="nav-btn px-3 py-2 rounded-xl text-sm font-semibold transition">Профилактика (15)</button>
+                    <button onclick="navigateTo('diagnostics')" data-nav="diagnostics" class="nav-btn px-3 py-2 rounded-xl text-sm font-semibold transition">Психодиагностика</button>
+                    <button onclick="navigateTo('meditation')" data-nav="meditation" class="nav-btn px-3 py-2 rounded-xl text-sm font-semibold transition">Медитация</button>
+                    <button onclick="navigateTo('parents')" data-nav="parents" class="nav-btn px-3 py-2 rounded-xl text-sm font-semibold transition">Ата-аналарға</button>
+                    <button onclick="navigateTo('teachers')" data-nav="teachers" class="nav-btn px-3 py-2 rounded-xl text-sm font-semibold transition">Мұғалімдерге</button>
+                    <button onclick="navigateTo('toolkit')" data-nav="toolkit" class="nav-btn px-3 py-2 rounded-xl text-sm font-semibold transition">Әдістемелік қоржын</button>
+                    <button onclick="navigateTo('diary')" data-nav="diary" class="nav-btn px-3 py-2 rounded-xl text-sm font-semibold transition">Күнделік & Ойын</button>
+                </nav>
+
+                <div class="flex items-center gap-2">
+                    <button onclick="navigateTo('psychologist')" data-nav="psychologist" class="nav-btn hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold bg-beige-100 dark:bg-slate-700 hover:bg-sage-100 text-sage-700 dark:text-sage-200 border border-beige-200 dark:border-slate-600 transition">
+                        <i data-lucide="shield-check" class="w-4 h-4 text-sage-600"></i>
+                        <span>Психолог панелі</span>
+                    </button>
+
+                    <button onclick="toggleMobileMenu()" class="xl:hidden p-2.5 rounded-xl bg-beige-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:bg-sage-100 transition" aria-label="Мәзірді ашу">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Мобильді мәзір -->
+            <div id="mobile-menu" class="hidden xl:hidden pt-4 pb-2 border-t border-beige-200 dark:border-slate-700 mt-3 grid grid-cols-2 sm:grid-cols-3 gap-2">
+                <button onclick="navigateTo('home')" data-nav="home" class="nav-btn p-2.5 rounded-xl text-sm font-semibold text-left flex items-center gap-2"><i data-lucide="home" class="w-4 h-4"></i> Басты бет</button>
+                <button onclick="navigateTo('prevention')" data-nav="prevention" class="nav-btn p-2.5 rounded-xl text-sm font-semibold text-left flex items-center gap-2"><i data-lucide="play-circle" class="w-4 h-4"></i> Профилактика (15)</button>
+                <button onclick="navigateTo('diagnostics')" data-nav="diagnostics" class="nav-btn p-2.5 rounded-xl text-sm font-semibold text-left flex items-center gap-2"><i data-lucide="clipboard-check" class="w-4 h-4"></i> Психодиагностика</button>
+                <button onclick="navigateTo('meditation')" data-nav="meditation" class="nav-btn p-2.5 rounded-xl text-sm font-semibold text-left flex items-center gap-2"><i data-lucide="wind" class="w-4 h-4"></i> Медитация</button>
+                <button onclick="navigateTo('parents')" data-nav="parents" class="nav-btn p-2.5 rounded-xl text-sm font-semibold text-left flex items-center gap-2"><i data-lucide="users" class="w-4 h-4"></i> Ата-аналарға</button>
+                <button onclick="navigateTo('teachers')" data-nav="teachers" class="nav-btn p-2.5 rounded-xl text-sm font-semibold text-left flex items-center gap-2"><i data-lucide="graduation-cap" class="w-4 h-4"></i> Мұғалімдерге</button>
+                <button onclick="navigateTo('toolkit')" data-nav="toolkit" class="nav-btn p-2.5 rounded-xl text-sm font-semibold text-left flex items-center gap-2"><i data-lucide="folder-heart" class="w-4 h-4"></i> Әдістемелік қоржын</button>
+                <button onclick="navigateTo('diary')" data-nav="diary" class="nav-btn p-2.5 rounded-xl text-sm font-semibold text-left flex items-center gap-2"><i data-lucide="smile" class="w-4 h-4"></i> Күнделік & Ойын</button>
+                <button onclick="navigateTo('psychologist')" data-nav="psychologist" class="nav-btn p-2.5 rounded-xl text-sm font-semibold text-left flex items-center gap-2 col-span-2 sm:col-span-1 bg-sage-100 dark:bg-slate-700"><i data-lucide="shield-check" class="w-4 h-4"></i> Психолог панелі</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- НЕГІЗГІ МАЗМҰН -->
+    <main id="main-content" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10">
+
+        <!-- ==================== 1. БАСТЫ БЕТ ==================== -->
+        <section id="page-home" class="page-section space-y-10">
+            <div class="card-surface bg-gradient-to-br from-white via-sage-50 to-blush-50 dark:from-slate-800 dark:via-slate-800 dark:to-slate-900 p-6 sm:p-10 lg:p-12 border border-sage-200/70 dark:border-slate-700 shadow-sm relative overflow-hidden">
+                <div class="grid lg:grid-cols-12 gap-8 items-center relative z-10">
+                    <div class="lg:col-span-7 space-y-5">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sage-100 dark:bg-sage-800/60 text-sage-700 dark:text-sage-200 text-xs sm:text-sm font-bold">
+                            <i data-lucide="sparkles" class="w-4 h-4"></i>
+                            <span>Педагог-психологтарға арналған цифрлық экожүйе</span>
+                        </div>
+
+                        <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white leading-tight">
+                            Әр баланың жан дүниесіне <span class="text-sage-600 dark:text-sage-400">жылулық сыйла!</span>
+                        </h1>
+
+                        <p class="text-slate-600 dark:text-slate-300 text-base sm:text-lg max-w-2xl">
+                            <strong>«Жан Жылуы»</strong> — педагог-психологтың күнделікті жұмысын жеңілдететін, оқушыларға қауіпсіз психологиялық қолдау көрсететін, ал ата-аналар мен мұғалімдерге ғылыми негізделген кеңестер ұсынатын қазақтілді бірыңғай платформа.
+                        </p>
+
+                        <!-- Жаһандық іздеу -->
+                        <div class="relative max-w-xl pt-1">
+                            <div class="flex items-center bg-white dark:bg-slate-900 rounded-2xl border-2 border-sage-200 dark:border-slate-600 focus-within:border-sage-600 shadow-sm overflow-hidden">
+                                <i data-lucide="search" class="w-5 h-5 text-slate-400 ml-4 shrink-0"></i>
+                                <input type="text" id="global-search-input" oninput="handleGlobalSearch(this.value)" placeholder="15 бейнесабақ, тренинг, тест, буллинг, стресс іздеу..." class="w-full px-3 py-3.5 bg-transparent text-sm sm:text-base focus:outline-none">
+                                <button onclick="startVoiceSearch()" class="p-3 text-sage-600 hover:bg-sage-50 dark:hover:bg-slate-800 transition" title="Дауыспен іздеу">
+                                    <i data-lucide="mic" class="w-5 h-5"></i>
+                                </button>
+                            </div>
+                            <div id="global-search-results" class="hidden absolute left-0 right-0 mt-2 bg-white dark:bg-slate-800 rounded-2xl shadow-xl border border-beige-200 dark:border-slate-700 max-h-80 overflow-y-auto z-30 divide-y divide-beige-100 dark:divide-slate-700"></div>
+                        </div>
+
+                        <div class="flex flex-wrap gap-3 pt-2">
+                            <button onclick="openChatWithPrompt('Сәлем, Жансерік! Маған психологиялық кеңес керек.')" class="btn-primary inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white font-bold shadow-md transition">
+                                <i data-lucide="bot" class="w-5 h-5"></i>
+                                <span>«Жансерік» AI-мен сөйлесу</span>
+                            </button>
+                            <button onclick="navigateTo('prevention')" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-white dark:bg-slate-800 hover:bg-beige-100 text-slate-800 dark:text-white font-bold border border-beige-300 dark:border-slate-600 transition">
+                                <i data-lucide="play-circle" class="w-5 h-5 text-sage-600"></i>
+                                <span>15 Бейнесабаққа өту</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Күннің жылы сөзі -->
+                    <div class="lg:col-span-5">
+                        <div class="card-surface bg-blush-100/90 dark:bg-slate-800/90 p-6 sm:p-8 border border-blush-200 dark:border-slate-600 shadow-sm space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-rose-800 dark:text-blush-200 bg-white/80 dark:bg-slate-700 px-3 py-1 rounded-full">
+                                    <i data-lucide="sun" class="w-4 h-4 text-amber-500"></i> Күннің жылы сөзі
+                                </span>
+                                <div class="flex gap-1.5">
+                                    <button onclick="copyDailyQuote()" class="p-2 rounded-xl bg-white/80 dark:bg-slate-700 hover:bg-white text-slate-700 dark:text-slate-200 transition" title="Сөзді көшіру">
+                                        <i data-lucide="copy" class="w-4 h-4"></i>
+                                    </button>
+                                    <button onclick="nextDailyQuote()" class="p-2 rounded-xl bg-white/80 dark:bg-slate-700 hover:bg-white text-slate-700 dark:text-slate-200 transition" title="Жаңа жылы сөз">
+                                        <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <blockquote id="daily-quote-text" class="font-display font-bold text-lg sm:text-xl text-slate-800 dark:text-white leading-relaxed">
+                                «Сен дәл қазіргі қалпыңда құндысың. Әрбір кішкентай қадамың — үлкен жеңістің бастамасы.»
+                            </blockquote>
+                            <p id="daily-quote-author" class="text-sm text-slate-600 dark:text-slate-400 font-medium">— Жан Жылуы қолдау орталығы</p>
+
+                            <div class="pt-2 border-t border-blush-200/70 dark:border-slate-700 flex items-center justify-between text-xs text-slate-600 dark:text-slate-300">
+                                <span>Шұғыл сенім телефоны: <strong>111</strong> (тәулік бойы, тегін)</span>
+                                <button onclick="navigateTo('diary')" class="font-bold text-sage-700 dark:text-sage-300 hover:underline">Көңіл күйді белгілеу →</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Бөлімдерге жылдам өту карточкалары -->
+            <div>
+                <div class="flex items-center justify-between mb-5">
+                    <h2 class="font-display font-bold text-2xl text-slate-900 dark:text-white">Кімге арналған бөлімді таңдаңыз</h2>
+                </div>
+
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <div onclick="navigateTo('diary')" class="card-surface card-hover cursor-pointer bg-white dark:bg-slate-800 p-6 border border-sage-200/80 dark:border-slate-700 shadow-sm flex flex-col justify-between">
+                        <div class="space-y-3">
+                            <div class="w-12 h-12 rounded-2xl bg-sage-100 dark:bg-sage-900/60 text-sage-600 dark:text-sage-300 flex items-center justify-center">
+                                <i data-lucide="smile-plus" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-lg">Оқушыларға</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-300">Көңіл күй күнделігі, өзін-өзі тану тесттері, тыныс алу жаттығулары, ойындар және анонимді сұрақ.</p>
+                        </div>
+                        <span class="mt-4 inline-flex items-center gap-1 text-sm font-bold text-sage-600 dark:text-sage-400">Бөлімге өту <i data-lucide="arrow-right" class="w-4 h-4"></i></span>
+                    </div>
+
+                    <div onclick="navigateTo('parents')" class="card-surface card-hover cursor-pointer bg-white dark:bg-slate-800 p-6 border border-blush-200/80 dark:border-slate-700 shadow-sm flex flex-col justify-between">
+                        <div class="space-y-3">
+                            <div class="w-12 h-12 rounded-2xl bg-blush-100 dark:bg-rose-900/40 text-rose-700 dark:text-blush-200 flex items-center justify-center">
+                                <i data-lucide="heart" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-lg">Ата-аналарға</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-300">Жасөспіріммен сенімді диалог, гаджет тәуелділігі, қорқыныш пен буллинг кезіндегі нақты әрекеттер.</p>
+                        </div>
+                        <span class="mt-4 inline-flex items-center gap-1 text-sm font-bold text-rose-700 dark:text-blush-200">Кеңестерді оқу <i data-lucide="arrow-right" class="w-4 h-4"></i></span>
+                    </div>
+
+                    <div onclick="navigateTo('teachers')" class="card-surface card-hover cursor-pointer bg-white dark:bg-slate-800 p-6 border border-beige-300 dark:border-slate-700 shadow-sm flex flex-col justify-between">
+                        <div class="space-y-3">
+                            <div class="w-12 h-12 rounded-2xl bg-beige-200 dark:bg-amber-900/40 text-amber-800 dark:text-amber-200 flex items-center justify-center">
+                                <i data-lucide="book-open-check" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-lg">Мұғалімдерге</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-300">Сыныптағы жайлы ахуал, инклюзивті қолдау, конфликтіні шешу және кәсіби күйзелістің алдын алу.</p>
+                        </div>
+                        <span class="mt-4 inline-flex items-center gap-1 text-sm font-bold text-amber-800 dark:text-amber-300">Әдістемелер <i data-lucide="arrow-right" class="w-4 h-4"></i></span>
+                    </div>
+
+                    <div onclick="navigateTo('toolkit')" class="card-surface card-hover cursor-pointer bg-white dark:bg-slate-800 p-6 border border-sage-200/80 dark:border-slate-700 shadow-sm flex flex-col justify-between">
+                        <div class="space-y-3">
+                            <div class="w-12 h-12 rounded-2xl bg-sage-600 text-white flex items-center justify-center">
+                                <i data-lucide="briefcase-medical" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-lg">Педагог-психологтарға</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-300">Толыққанды тренинг бағдарламалары, ойындар, сауалнамалар, PDF жадынамалар және талдау панелі.</p>
+                        </div>
+                        <span class="mt-4 inline-flex items-center gap-1 text-sm font-bold text-sage-600 dark:text-sage-400">Қоржынды ашу <i data-lucide="arrow-right" class="w-4 h-4"></i></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Негізгі модульдер + Анонимді сұрақ -->
+            <div class="grid lg:grid-cols-12 gap-6 items-start">
+                <div class="lg:col-span-7 card-surface bg-white dark:bg-slate-800 p-6 sm:p-8 border border-beige-200 dark:border-slate-700 space-y-5">
+                    <h2 class="font-display font-bold text-xl sm:text-2xl">Платформаның негізгі мүмкіндіктері</h2>
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <button onclick="navigateTo('prevention')" class="p-4 rounded-2xl bg-beige-50 dark:bg-slate-700/50 hover:bg-sage-50 dark:hover:bg-slate-700 text-left transition flex items-start gap-3">
+                            <i data-lucide="video" class="w-5 h-5 text-sage-600 shrink-0 mt-0.5"></i>
+                            <div>
+                                <div class="font-bold text-sm">15 Бейнесабақ & Тест</div>
+                                <div class="text-xs text-slate-500 dark:text-slate-400">Буллинг, суицид алдын алу, кәсіби бағдар т.б.</div>
+                            </div>
+                        </button>
+                        <button onclick="navigateTo('diagnostics')" class="p-4 rounded-2xl bg-beige-50 dark:bg-slate-700/50 hover:bg-sage-50 dark:hover:bg-slate-700 text-left transition flex items-start gap-3">
+                            <i data-lucide="activity" class="w-5 h-5 text-sage-600 shrink-0 mt-0.5"></i>
+                            <div>
+                                <div class="font-bold text-sm">Психодиагностика</div>
+                                <div class="text-xs text-slate-500 dark:text-slate-400">Өзін-өзі бағалау, мазасыздық, темперамент</div>
+                            </div>
+                        </button>
+                        <button onclick="navigateTo('meditation')" class="p-4 rounded-2xl bg-beige-50 dark:bg-slate-700/50 hover:bg-sage-50 dark:hover:bg-slate-700 text-left transition flex items-start gap-3">
+                            <i data-lucide="headphones" class="w-5 h-5 text-sage-600 shrink-0 mt-0.5"></i>
+                            <div>
+                                <div class="font-bold text-sm">Медитация & Диктор мәтіні</div>
+                                <div class="text-xs text-slate-500 dark:text-slate-400">Аудио жүктеу, 3 дайын мәтін, 4-7-8 тыныс</div>
+                            </div>
+                        </button>
+                        <button onclick="navigateTo('toolkit')" class="p-4 rounded-2xl bg-beige-50 dark:bg-slate-700/50 hover:bg-sage-50 dark:hover:bg-slate-700 text-left transition flex items-start gap-3">
+                            <i data-lucide="file-check-2" class="w-5 h-5 text-sage-600 shrink-0 mt-0.5"></i>
+                            <div>
+                                <div class="font-bold text-sm">Әдістемелік қоржын</div>
+                                <div class="text-xs text-slate-500 dark:text-slate-400">45-60 мин толық тренингтер және PDF</div>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Анонимді сенім жәшігі -->
+                <div class="lg:col-span-5 card-surface bg-sage-100/80 dark:bg-slate-800 p-6 sm:p-8 border border-sage-200 dark:border-slate-700 space-y-4">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-10 h-10 rounded-xl bg-sage-600 text-white flex items-center justify-center">
+                            <i data-lucide="lock" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-lg">Психологқа анонимді сұрақ</h3>
+                            <p class="text-xs text-slate-600 dark:text-slate-400">Есіміңіз жазылмайды, құпиялылық 100% сақталады</p>
+                        </div>
+                    </div>
+
+                    <form onsubmit="submitAnonymousQuestion(event)" class="space-y-3">
+                        <select id="anon-role" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-sage-200 dark:border-slate-600 text-sm">
+                            <option value="Оқушы">Мен — Оқушымын</option>
+                            <option value="Ата-ана">Мен — Ата-анамын</option>
+                            <option value="Мұғалім">Мен — Мұғаліммін</option>
+                        </select>
+                        <textarea id="anon-text" rows="3" required placeholder="Мазалап жүрген сұрағыңызды осында жазыңыз..." class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-sage-200 dark:border-slate-600 text-sm focus:outline-none focus:border-sage-600"></textarea>
+                        <div class="flex items-center justify-between gap-2">
+                            <button type="button" onclick="dictateIntoField('anon-text')" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white dark:bg-slate-700 text-xs font-semibold text-sage-700 dark:text-sage-200 border border-sage-200 dark:border-slate-600 hover:bg-sage-50">
+                                <i data-lucide="mic" class="w-3.5 h-3.5"></i> Дауыспен жазу
+                            </button>
+                            <button type="submit" class="btn-primary px-5 py-2.5 rounded-xl bg-sage-600 hover:bg-sage-700 text-white text-sm font-bold transition">
+                                Құпия жіберу
+                            </button>
+                        </div>
+                    </form>
+
+                    <div class="pt-3 border-t border-sage-200 dark:border-slate-700">
+                        <div class="flex gap-2">
+                            <input type="text" id="check-anon-code" placeholder="Сұрақ коды (мыс: JJ-1024)" class="flex-1 px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-sage-200 dark:border-slate-600 text-xs uppercase">
+                            <button onclick="checkAnonymousAnswer()" class="px-3.5 py-2 rounded-xl bg-slate-800 dark:bg-slate-700 text-white text-xs font-bold hover:bg-slate-700">Жауапты көру</button>
+                        </div>
+                        <div id="anon-answer-display" class="hidden mt-2 p-3 rounded-xl bg-white dark:bg-slate-900 text-xs border border-sage-300"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 2. ПСИХОЛОГИЯЛЫҚ ПРОФИЛАКТИКА (15 ТАҚЫРЫП) ==================== -->
+        <section id="page-prevention" class="page-section hidden space-y-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-sage-600 dark:text-sage-400">15 өзекті бағыт • Бейнедәріс және тест</span>
+                    <h2 class="font-display font-extrabold text-2xl sm:text-3xl">Психологиялық профилактика</h2>
+                    <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base mt-1">15 тақырыптың бірін таңдаңыз, бейнеконспектіні немесе өз видеоңызды қараңыз және соңындағы тесттен өтіңіз.</p>
+                </div>
+                <div class="w-full md:w-72">
+                    <input type="text" id="prevention-filter-input" oninput="filterPreventionTopics(this.value)" placeholder="Тақырыпты сүзу (мыс: буллинг, кәсіп)..." class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-sage-200 dark:border-slate-700 text-xs sm:text-sm">
+                </div>
+            </div>
+
+            <!-- 15 Тақырып тізімі -->
+            <div id="prevention-tabs" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 max-h-64 overflow-y-auto p-2 rounded-2xl bg-white/70 dark:bg-slate-800/60 border border-beige-200 dark:border-slate-700"></div>
+
+            <!-- Белсенді сабақ мазмұны -->
+            <div class="grid lg:grid-cols-12 gap-6">
+                <!-- Сол жақ: Видео плеер және жүктеу құралы -->
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="card-surface bg-white dark:bg-slate-800 p-5 sm:p-6 border border-beige-200 dark:border-slate-700 shadow-sm space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h3 id="lesson-title" class="font-display font-bold text-xl"></h3>
+                            <span id="lesson-duration" class="px-3 py-1 rounded-full bg-sage-100 dark:bg-sage-900/50 text-sage-700 dark:text-sage-300 text-xs font-bold"></span>
+                        </div>
+
+                        <!-- Бейне ойнатқыш контейнері -->
+                        <div id="video-player-wrapper" class="min-h-[260px] sm:aspect-video w-full rounded-2xl overflow-hidden bg-slate-900 relative flex items-center justify-center border border-slate-700"></div>
+
+                        <p id="lesson-summary" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+
+                        <!-- Өз видеосын немесе YouTube сілтемесін қосу блогы -->
+                        <div class="p-4 rounded-2xl bg-beige-100 dark:bg-slate-900/80 border border-beige-200 dark:border-slate-700 space-y-3">
+                            <div class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 flex items-center gap-1.5">
+                                <i data-lucide="upload-cloud" class="w-4 h-4 text-sage-600"></i>
+                                <span>Педагог-психологқа: Осы тақырыпқа видео қосу</span>
+                            </div>
+                            <div class="grid sm:grid-cols-2 gap-3">
+                                <div class="flex gap-1.5">
+                                    <input type="url" id="custom-youtube-url" placeholder="YouTube сілтемесін қойыңыз..." class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-beige-300 dark:border-slate-600 text-xs">
+                                    <button onclick="loadCustomYoutube()" class="px-3 py-2 rounded-xl bg-sage-600 hover:bg-sage-700 text-white text-xs font-bold shrink-0">Қосу</button>
+                                </div>
+                                <label class="flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-dashed border-sage-400 hover:bg-sage-50 cursor-pointer text-xs font-semibold text-sage-700 dark:text-sage-300 transition">
+                                    <i data-lucide="film" class="w-4 h-4"></i>
+                                    <span>Құрылғыдан MP4/WebM жүктеу</span>
+                                    <input type="file" accept="video/mp4,video/webm,video/ogg" onchange="loadLocalVideoFile(event)" class="hidden">
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Оң жақ: Сабақ соңындағы интерактивті тест -->
+                <div class="lg:col-span-5">
+                    <div class="card-surface bg-white dark:bg-slate-800 p-5 sm:p-6 border border-sage-200 dark:border-slate-700 shadow-sm space-y-4">
+                        <div class="flex items-center justify-between border-b border-beige-200 dark:border-slate-700 pb-3">
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-sage-600"></i>
+                                <h4 class="font-display font-bold text-lg">Сабақты бекіту тесті</h4>
+                            </div>
+                            <span id="lesson-quiz-count" class="text-xs font-bold text-slate-500">5 сұрақ</span>
+                        </div>
+
+                        <div id="lesson-quiz-container" class="space-y-4 max-h-[520px] overflow-y-auto pr-1"></div>
+
+                        <div id="lesson-quiz-footer" class="pt-2">
+                            <button onclick="gradeLessonQuiz()" class="btn-primary w-full py-3 rounded-xl bg-sage-600 hover:bg-sage-700 text-white font-bold text-sm shadow transition">
+                                Жауаптарды тексеру
+                            </button>
+                        </div>
+
+                        <div id="lesson-quiz-result" class="hidden p-4 rounded-2xl bg-sage-50 dark:bg-slate-900 border border-sage-300 space-y-2"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. ПСИХОДИАГНОСТИКА ==================== -->
+        <section id="page-diagnostics" class="page-section hidden space-y-6">
+            <div class="space-y-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-sage-600 dark:text-sage-400">Өзін-өзі тану және бағдарлау</span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-3xl">Интерактивті психодиагностика</h2>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-blush-100/90 dark:bg-rose-950/50 border border-blush-200 dark:border-rose-800 flex items-start gap-3">
+                <i data-lucide="info" class="w-5 h-5 text-rose-700 dark:text-blush-200 shrink-0 mt-0.5"></i>
+                <p class="text-xs sm:text-sm text-slate-800 dark:text-slate-200">
+                    <strong>Маңызды ескерту:</strong> Барлық тесттер тек <strong>бағдарлық және өзін-өзі тану сипатында</strong> берілген. Олар медициналық немесе клиникалық диагноз болып табылмайды.
+                </p>
+            </div>
+
+            <div id="diagnostics-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+            <div id="active-diagnostic-box" class="hidden card-surface bg-white dark:bg-slate-800 p-6 sm:p-8 border-2 border-sage-300 dark:border-sage-700 shadow-md space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-beige-200 dark:border-slate-700 pb-4">
+                    <div>
+                        <h3 id="diag-active-title" class="font-display font-bold text-xl sm:text-2xl"></h3>
+                        <p id="diag-active-desc" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400"></p>
+                    </div>
+                    <button onclick="closeDiagnosticTest()" class="px-3.5 py-2 rounded-xl bg-beige-100 dark:bg-slate-700 text-xs font-bold hover:bg-beige-200">Тізімге оралу</button>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-3 bg-beige-50 dark:bg-slate-900/60 p-4 rounded-2xl">
+                    <div>
+                        <label class="block text-xs font-bold mb-1">Аты-жөніңіз немесе лақап атыңыз (міндетті емес)</label>
+                        <input type="text" id="diag-student-name" placeholder="Мысалы: Аружан, 9 «А»" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-beige-300 dark:border-slate-600 text-sm">
+                    </div>
+                    <div class="flex items-end text-xs text-slate-500 dark:text-slate-400">
+                        Нәтиже автоматты түрде есептеліп, жеке ұсыныстар беріледі.
+                    </div>
+                </div>
+
+                <div id="diag-questions-container" class="space-y-5"></div>
+
+                <div class="flex flex-wrap gap-3 pt-2">
+                    <button onclick="submitDiagnosticTest()" class="btn-primary px-6 py-3.5 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white font-bold shadow transition">
+                        Нәтижені есептеу
+                    </button>
+                </div>
+
+                <div id="diag-result-panel" class="hidden p-6 rounded-2xl bg-gradient-to-br from-sage-50 to-beige-100 dark:from-slate-900 dark:to-slate-800 border border-sage-300 space-y-4"></div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. МЕДИТАЦИЯ ЖӘНЕ ДИКТОР МӘТІНДЕРІ ==================== -->
+        <section id="page-meditation" class="page-section hidden space-y-8">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-sage-600 dark:text-sage-400">Эмоционалды тепе-теңдік</span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-3xl">Медитация және тыныс алу бөлмесі</h2>
+                <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base mt-1">Тыныс алу жаттығуын орындаңыз, өзіңіз жазған медитация аудиосын жүктеп тыңдаңыз немесе дайын дикторлық мәтіндерді қолданыңыз.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-6">
+                <!-- Сол жақ: Тыныс алу жаттығуы -->
+                <div class="lg:col-span-6 card-surface bg-white dark:bg-slate-800 p-6 sm:p-8 border border-sage-200 dark:border-slate-700 shadow-sm flex flex-col items-center text-center justify-between space-y-6">
+                    <div class="w-full flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="font-display font-bold text-lg">Тыныс алу жаттығуы</h3>
+                        <select id="breathing-mode" onchange="resetBreathing()" class="px-3 py-1.5 rounded-xl bg-beige-100 dark:bg-slate-700 text-xs font-bold">
+                            <option value="478">«4 - 7 - 8» Тыныштандыру</option>
+                            <option value="box">«4 - 4 - 4 - 4» Шаршы тыныс</option>
+                        </select>
+                    </div>
+
+                    <div class="relative w-56 h-56 flex items-center justify-center my-4">
+                        <div class="absolute inset-0 rounded-full bg-sage-100/60 dark:bg-sage-900/30 animate-pulse"></div>
+                        <div id="breath-circle" class="breath-circle w-36 h-36 rounded-full bg-gradient-to-br from-sage-500 to-sage-600 text-white flex flex-col items-center justify-center shadow-lg p-4">
+                            <span id="breath-phase-text" class="font-display font-extrabold text-lg">Дайынсыз ба?</span>
+                            <span id="breath-counter" class="text-2xl font-bold mt-1">●</span>
+                        </div>
+                    </div>
+
+                    <p id="breath-instruction" class="text-sm text-slate-600 dark:text-slate-300 max-w-md">
+                        Мұрынмен 4 секунд терең дем алыңыз, 7 секунд ұстаңыз, ауызбен 8 секунд баяу дем шығарыңыз.
+                    </p>
+
+                    <div class="flex gap-3">
+                        <button id="btn-breath-toggle" onclick="toggleBreathing()" class="btn-primary px-6 py-3 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white font-bold text-sm transition">
+                            Жаттығуды бастау
+                        </button>
+                        <button onclick="resetBreathing()" class="px-4 py-3 rounded-2xl bg-beige-100 dark:bg-slate-700 text-sm font-bold">Қалпына келтіру</button>
+                    </div>
+                </div>
+
+                <!-- Оң жақ: Өз дауысын жүктеу + Таймер + Фондық әуен -->
+                <div class="lg:col-span-6 space-y-6">
+                    <!-- Өз дикторлық аудиосын жүктеу блогы -->
+                    <div class="card-surface bg-white dark:bg-slate-800 p-6 border-2 border-sage-200 dark:border-slate-700 shadow-sm space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-display font-bold text-lg flex items-center gap-2">
+                                <i data-lucide="mic-vocal" class="w-5 h-5 text-sage-600"></i> Өз медитация аудиоңызды жүктеу
+                            </h3>
+                            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-sage-100 text-sage-800">MP3 / WAV / M4A</span>
+                        </div>
+                        <p class="text-xs text-slate-600 dark:text-slate-300">
+                            Төмендегі дайын мәтіндерді өз дауысыңызбен жазып алып, осында жүктеңіз. Фондық табиғат әуенімен бірге қосып тыңдауға болады.
+                        </p>
+
+                        <label class="flex flex-col items-center justify-center gap-2 p-4 rounded-2xl bg-sage-50/70 dark:bg-slate-900 border-2 border-dashed border-sage-400 hover:bg-sage-100/70 cursor-pointer transition text-center">
+                            <i data-lucide="upload" class="w-6 h-6 text-sage-600"></i>
+                            <span id="custom-audio-filename" class="text-xs sm:text-sm font-bold text-sage-800 dark:text-sage-200">Дайын аудиофайлды таңдау (MP3, WAV, M4A, OGG)</span>
+                            <input type="file" accept="audio/*" onchange="loadCustomMeditationAudio(event)" class="hidden">
+                        </label>
+
+                        <div id="custom-audio-player-box" class="hidden pt-1">
+                            <audio id="custom-meditation-audio" controls class="w-full rounded-xl"></audio>
+                        </div>
+                    </div>
+
+                    <!-- Таймер және фондық әуен -->
+                    <div class="card-surface bg-gradient-to-br from-beige-100 to-blush-50 dark:from-slate-800 dark:to-slate-800 p-6 border border-beige-200 dark:border-slate-700 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-display font-bold text-base">Релаксация таймері</h3>
+                            <div class="flex gap-1.5">
+                                <button onclick="setMeditationMinutes(1)" class="px-2.5 py-1 rounded-xl bg-white dark:bg-slate-700 text-xs font-bold hover:bg-sage-100">1 мин</button>
+                                <button onclick="setMeditationMinutes(3)" class="px-2.5 py-1 rounded-xl bg-white dark:bg-slate-700 text-xs font-bold hover:bg-sage-100">3 мин</button>
+                                <button onclick="setMeditationMinutes(5)" class="px-2.5 py-1 rounded-xl bg-white dark:bg-slate-700 text-xs font-bold hover:bg-sage-100">5 мин</button>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between gap-4">
+                            <div id="meditation-timer-display" class="font-display font-extrabold text-3xl sm:text-4xl text-sage-700 dark:text-sage-300">03:00</div>
+                            <div class="flex gap-2">
+                                <button id="btn-timer-toggle" onclick="toggleMeditationTimer()" class="btn-primary px-4 py-2 rounded-xl bg-sage-600 text-white text-xs font-bold">Бастау</button>
+                                <button onclick="resetMeditationTimer()" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-700 text-xs font-bold border border-beige-300">Қайтару</button>
+                            </div>
+                        </div>
+
+                        <div class="pt-3 border-t border-beige-200 dark:border-slate-700 space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold">Фондық тыныштандыратын әуен:</span>
+                                <span id="ambient-status" class="text-xs font-semibold text-sage-600">Өшірулі</span>
+                            </div>
+                            <div class="grid grid-cols-3 gap-2">
+                                <button onclick="toggleAmbientSound('rain')" id="sound-rain" class="sound-btn p-2.5 rounded-xl bg-white dark:bg-slate-700 hover:bg-sage-100 text-center space-y-1 transition border border-transparent">
+                                    <i data-lucide="cloud-rain" class="w-4 h-4 mx-auto text-sage-600"></i>
+                                    <div class="text-[11px] font-bold">Жұмсақ жаңбыр</div>
+                                </button>
+                                <button onclick="toggleAmbientSound('waves')" id="sound-waves" class="sound-btn p-2.5 rounded-xl bg-white dark:bg-slate-700 hover:bg-sage-100 text-center space-y-1 transition border border-transparent">
+                                    <i data-lucide="waves" class="w-4 h-4 mx-auto text-sage-600"></i>
+                                    <div class="text-[11px] font-bold">Теңіз толқыны</div>
+                                </button>
+                                <button onclick="toggleAmbientSound('alpha')" id="sound-alpha" class="sound-btn p-2.5 rounded-xl bg-white dark:bg-slate-700 hover:bg-sage-100 text-center space-y-1 transition border border-transparent">
+                                    <i data-lucide="music" class="w-4 h-4 mx-auto text-sage-600"></i>
+                                    <div class="text-[11px] font-bold">Альфа-релакс</div>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ДИКТОРЛЫҚ ДАУЫС ЖАЗУҒА АРНАЛҒАН 3 ДАЙЫН МӘТІН СЦЕНАРИЙІ -->
+            <div class="space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <h3 class="font-display font-bold text-xl">Дауыс жазуға арналған дайын медитация мәтіндері</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">Баяу, жұмсақ әрі жылы дауыспен оқыңыз. <code>[кідіріс: 3-5 сек]</code> белгілерінде тыныс алып, үзіліс жасаңыз.</p>
+                    </div>
+                </div>
+
+                <div id="meditation-scripts-grid" class="grid md:grid-cols-3 gap-5"></div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. АТА-АНАЛАРҒА АРНАЛҒАН БӨЛІМ ==================== -->
+        <section id="page-parents" class="page-section hidden space-y-6">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-rose-700 dark:text-blush-200">Отбасылық қолдау</span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-3xl">Ата-аналарға арналған нұсқаулықтар</h2>
+                <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base mt-1">Баланың жан дүниесін түсінуге және қиын кезеңдерде дұрыс бағыт беруге арналған тәжірибелік кеңестер.</p>
+            </div>
+            <div id="parents-guides-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </section>
+
+        <!-- ==================== 6. МҰҒАЛІМДЕРГЕ АРНАЛҒАН БӨЛІМ ==================== -->
+        <section id="page-teachers" class="page-section hidden space-y-6">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300">Педагогикалық шеберлік</span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-3xl">Мұғалімдерге арналған әдістемелер</h2>
+                <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base mt-1">Сыныптағы психологиялық қауіпсіздікті нығайту және педагогтің өз ресурсын сақтау жолдары.</p>
+            </div>
+            <div id="teachers-guides-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </section>
+
+        <!-- ==================== 7. ӘДІСТЕМЕЛІК ҚОРЖЫН ==================== -->
+        <section id="page-toolkit" class="page-section hidden space-y-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-sage-600 dark:text-sage-400">Педагог-психолог кітапханасы</span>
+                    <h2 class="font-display font-extrabold text-2xl sm:text-3xl">Әдістемелік қоржын</h2>
+                    <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base mt-1">Толық құрылымдалған 45–60 минуттық тренинг бағдарламалары, ойындар, сауалнамалар және PDF жадынамалар.</p>
+                </div>
+
+                <div class="flex flex-wrap gap-1.5" id="toolkit-filters">
+                    <button onclick="filterToolkit('Барлығы')" class="toolkit-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-sage-600 text-white">Барлығы</button>
+                    <button onclick="filterToolkit('Тренинг')" class="toolkit-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white dark:bg-slate-800">Тренингтер (Толық)</button>
+                    <button onclick="filterToolkit('Ойын')" class="toolkit-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white dark:bg-slate-800">Ойындар</button>
+                    <button onclick="filterToolkit('Сауалнама')" class="toolkit-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white dark:bg-slate-800">Сауалнамалар</button>
+                    <button onclick="filterToolkit('Жадынама')" class="toolkit-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white dark:bg-slate-800">Жадынамалар</button>
+                </div>
+            </div>
+
+            <div id="toolkit-grid" class="grid md:grid-cols-2 gap-6"></div>
+        </section>
+
+        <!-- ==================== 8. КӨҢІЛ КҮЙ КҮНДЕЛІГІ ЖӘНЕ ОЙЫНДАР ==================== -->
+        <section id="page-diary" class="page-section hidden space-y-8">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-sage-600 dark:text-sage-400">Өзін-өзі бақылау және дамыту</span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-3xl">Көңіл күй күнделігі және психологиялық ойындар</h2>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-6 card-surface bg-white dark:bg-slate-800 p-6 border border-sage-200 dark:border-slate-700 shadow-sm space-y-5">
+                    <h3 class="font-display font-bold text-xl flex items-center gap-2">
+                        <i data-lucide="book-heart" class="w-5 h-5 text-sage-600"></i> Бүгін өзіңді қалай сезінесің?
+                    </h3>
+
+                    <div class="grid grid-cols-3 sm:grid-cols-6 gap-2" id="mood-selector">
+                        <button type="button" onclick="selectMood('Қуанышты', '😊')" class="mood-btn p-3 rounded-2xl bg-beige-100 dark:bg-slate-700 hover:bg-sage-100 text-center transition border-2 border-transparent">
+                            <div class="text-2xl">😊</div>
+                            <div class="text-[11px] font-bold mt-1">Қуанышты</div>
+                        </button>
+                        <button type="button" onclick="selectMood('Тыныш', '😌')" class="mood-btn p-3 rounded-2xl bg-beige-100 dark:bg-slate-700 hover:bg-sage-100 text-center transition border-2 border-transparent">
+                            <div class="text-2xl">😌</div>
+                            <div class="text-[11px] font-bold mt-1">Тыныш</div>
+                        </button>
+                        <button type="button" onclick="selectMood('Шаршаңқы', '😴')" class="mood-btn p-3 rounded-2xl bg-beige-100 dark:bg-slate-700 hover:bg-sage-100 text-center transition border-2 border-transparent">
+                            <div class="text-2xl">😴</div>
+                            <div class="text-[11px] font-bold mt-1">Шаршаңқы</div>
+                        </button>
+                        <button type="button" onclick="selectMood('Мазасыз', '😟')" class="mood-btn p-3 rounded-2xl bg-beige-100 dark:bg-slate-700 hover:bg-sage-100 text-center transition border-2 border-transparent">
+                            <div class="text-2xl">😟</div>
+                            <div class="text-[11px] font-bold mt-1">Мазасыз</div>
+                        </button>
+                        <button type="button" onclick="selectMood('Мұңды', '😢')" class="mood-btn p-3 rounded-2xl bg-beige-100 dark:bg-slate-700 hover:bg-sage-100 text-center transition border-2 border-transparent">
+                            <div class="text-2xl">😢</div>
+                            <div class="text-[11px] font-bold mt-1">Мұңды</div>
+                        </button>
+                        <button type="button" onclick="selectMood('Ашулы', '😠')" class="mood-btn p-3 rounded-2xl bg-beige-100 dark:bg-slate-700 hover:bg-sage-100 text-center transition border-2 border-transparent">
+                            <div class="text-2xl">😠</div>
+                            <div class="text-[11px] font-bold mt-1">Ашулы</div>
+                        </button>
+                    </div>
+
+                    <div class="space-y-3">
+                        <textarea id="mood-note" rows="3" placeholder="Ойларыңмен бөліс: бүгін не қуантты немесе не алаңдатты?" class="w-full px-4 py-3 rounded-2xl bg-beige-50 dark:bg-slate-900 border border-beige-200 dark:border-slate-600 text-sm focus:outline-none focus:border-sage-600"></textarea>
+                        <div class="flex items-center justify-between gap-2">
+                            <button type="button" onclick="dictateIntoField('mood-note')" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-beige-100 dark:bg-slate-700 text-xs font-bold">
+                                <i data-lucide="mic" class="w-3.5 h-3.5 text-sage-600"></i> Дауыспен жазу
+                            </button>
+                            <button onclick="saveMoodEntry()" class="btn-primary px-5 py-2.5 rounded-xl bg-sage-600 hover:bg-sage-700 text-white text-sm font-bold transition">
+                                Күнделікке сақтау
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="mood-support-box" class="hidden p-4 rounded-2xl bg-sage-50 dark:bg-slate-900 border border-sage-300 text-sm space-y-1"></div>
+
+                    <div class="pt-2 border-t border-beige-200 dark:border-slate-700">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Соңғы жазбалар</h4>
+                        <div id="mood-history-list" class="space-y-2 max-h-48 overflow-y-auto"></div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-6 space-y-6">
+                    <div class="card-surface bg-white dark:bg-slate-800 p-6 border border-blush-200 dark:border-slate-700 shadow-sm space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-display font-bold text-lg flex items-center gap-2">
+                                <i data-lucide="sparkles" class="w-5 h-5 text-rose-600"></i> «Эмоцияны таны» ойыны
+                            </h3>
+                            <span id="emotion-game-score" class="px-3 py-1 rounded-full bg-blush-100 text-rose-900 text-xs font-bold">Ұпай: 0</span>
+                        </div>
+
+                        <div id="emotion-game-box" class="p-4 rounded-2xl bg-blush-50/70 dark:bg-slate-900 space-y-3">
+                            <p id="emotion-scenario" class="text-sm font-medium"></p>
+                            <div id="emotion-options" class="grid grid-cols-2 gap-2"></div>
+                            <p id="emotion-feedback" class="text-xs font-semibold hidden"></p>
+                        </div>
+                    </div>
+
+                    <div class="card-surface bg-white dark:bg-slate-800 p-6 border border-sage-200 dark:border-slate-700 shadow-sm space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-display font-bold text-lg flex items-center gap-2">
+                                <i data-lucide="puzzle" class="w-5 h-5 text-sage-600"></i> Психологиялық пазл: Ішкі тірек
+                            </h3>
+                            <button onclick="initPuzzleGame()" class="text-xs font-bold text-sage-600 hover:underline">Келесі пазл</button>
+                        </div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Шашылған сөз бөліктерін ретімен басып, қолдаушы сөйлемді құрастырыңыз:</p>
+
+                        <div id="puzzle-assembled" class="min-h-[52px] p-3 rounded-2xl bg-sage-50 dark:bg-slate-900 border-2 border-dashed border-sage-300 flex flex-wrap gap-2 items-center"></div>
+                        <div id="puzzle-pieces" class="flex flex-wrap gap-2"></div>
+                        <div id="puzzle-status" class="text-xs font-bold text-sage-600"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 9. ПСИХОЛОГҚА АРНАЛҒАН НӘТИЖЕЛЕР ПАНЕЛІ ==================== -->
+        <section id="page-psychologist" class="page-section hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-sage-600 dark:text-sage-400">Маман кабинеті</span>
+                    <h2 class="font-display font-extrabold text-2xl sm:text-3xl">Педагог-психологтың талдау панелі</h2>
+                </div>
+                <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-sage-100 dark:bg-slate-800 text-xs font-bold text-sage-800 dark:text-sage-200">
+                    <i data-lucide="shield" class="w-4 h-4"></i>
+                    <span>Қорғалған режим</span>
+                </div>
+            </div>
+
+            <div id="psych-login-card" class="max-w-md mx-auto card-surface bg-white dark:bg-slate-800 p-6 sm:p-8 border border-sage-200 dark:border-slate-700 shadow-md space-y-4 text-center">
+                <div class="w-14 h-14 rounded-2xl bg-sage-100 dark:bg-slate-700 text-sage-600 mx-auto flex items-center justify-center">
+                    <i data-lucide="key-round" class="w-7 h-7"></i>
+                </div>
+                <h3 class="font-display font-bold text-xl">Психолог кабинетіне кіру</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Диагностика нәтижелері мен анонимді сұрақтарды көру үшін құпиясөзді енгізіңіз (әдепкі код: <strong>2026</strong>).</p>
+                <input type="password" id="psych-pass-input" placeholder="Құпиясөз (2026)" class="w-full px-4 py-3 rounded-xl bg-beige-50 dark:bg-slate-900 border border-beige-300 dark:border-slate-600 text-center font-bold">
+                <div class="flex gap-2">
+                    <button onclick="loginPsychologist()" class="btn-primary flex-1 py-3 rounded-xl bg-sage-600 hover:bg-sage-700 text-white font-bold text-sm">Кіру</button>
+                    <button onclick="loginPsychologist(true)" class="px-4 py-3 rounded-xl bg-beige-100 dark:bg-slate-700 text-xs font-bold">Демо-кіру</button>
+                </div>
+            </div>
+
+            <div id="psych-dashboard-content" class="hidden space-y-6">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="card-surface bg-white dark:bg-slate-800 p-5 border border-beige-200 dark:border-slate-700">
+                        <div class="text-xs text-slate-500">Тапсырылған тесттер</div>
+                        <div id="stat-tests-count" class="font-display font-extrabold text-3xl text-sage-600 mt-1">0</div>
+                    </div>
+                    <div class="card-surface bg-white dark:bg-slate-800 p-5 border border-beige-200 dark:border-slate-700">
+                        <div class="text-xs text-slate-500">Көңіл күй жазбалары</div>
+                        <div id="stat-moods-count" class="font-display font-extrabold text-3xl text-amber-600 mt-1">0</div>
+                    </div>
+                    <div class="card-surface bg-white dark:bg-slate-800 p-5 border border-beige-200 dark:border-slate-700">
+                        <div class="text-xs text-slate-500">Анонимді сұрақтар</div>
+                        <div id="stat-anon-count" class="font-display font-extrabold text-3xl text-rose-600 mt-1">0</div>
+                    </div>
+                    <div class="card-surface bg-white dark:bg-slate-800 p-5 border border-beige-200 dark:border-slate-700">
+                        <div class="text-xs text-slate-500">Деректер сақтау күйі</div>
+                        <div class="font-bold text-sm text-sage-700 dark:text-sage-300 mt-2 flex items-center gap-1">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Жергілікті (Құпия)
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid lg:grid-cols-12 gap-6">
+                    <div class="lg:col-span-7 card-surface bg-white dark:bg-slate-800 p-6 border border-beige-200 dark:border-slate-700 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-display font-bold text-lg">Диагностика және сабақ тесттерінің нәтижелері</h3>
+                            <button onclick="exportPsychReport()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sage-100 text-sage-800 text-xs font-bold hover:bg-sage-200">
+                                <i data-lucide="printer" class="w-3.5 h-3.5"></i> Есепті басып шығару
+                            </button>
+                        </div>
+                        <div id="psych-results-table" class="space-y-3 max-h-96 overflow-y-auto"></div>
+                    </div>
+
+                    <div class="lg:col-span-5 card-surface bg-white dark:bg-slate-800 p-6 border border-beige-200 dark:border-slate-700 space-y-4">
+                        <h3 class="font-display font-bold text-lg">Анонимді сенім жәшігі</h3>
+                        <div id="psych-anon-list" class="space-y-3 max-h-96 overflow-y-auto"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- БАСЫП ШЫҒАРУ (PDF) МОДАЛДЫ ТЕРЕЗЕСІ -->
+    <div id="print-modal" class="hidden fixed inset-0 bg-black/60 z-[90] flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-800 rounded-3xl max-w-3xl w-full p-6 sm:p-8 shadow-2xl space-y-4 max-h-[90vh] flex flex-col">
+            <div class="flex items-center justify-between border-b border-beige-200 dark:border-slate-700 pb-3">
+                <h3 id="print-modal-title" class="font-display font-bold text-lg">Материалды қарау</h3>
+                <button onclick="closePrintModal()" class="p-2 rounded-xl hover:bg-beige-100 dark:hover:bg-slate-700"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <div id="print-area" class="overflow-y-auto flex-1 text-sm space-y-3 leading-relaxed pr-2"></div>
+            <div class="flex justify-end gap-2 pt-3 border-t border-beige-200 dark:border-slate-700">
+                <button onclick="closePrintModal()" class="px-4 py-2.5 rounded-xl bg-beige-100 dark:bg-slate-700 text-xs font-bold">Жабу</button>
+                <button onclick="window.print()" class="btn-primary inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-sage-600 text-white text-xs font-bold">
+                    <i data-lucide="printer" class="w-4 h-4"></i> PDF сақтау / Басып шығару
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ДАУЫСПЕН МӘТІН ЖАЗУ (STT) МОДАЛДЫ ТЕРЕЗЕСІ -->
+    <div id="voice-modal" class="hidden fixed inset-0 bg-black/60 z-[90] flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-800 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 text-center">
+            <div class="w-14 h-14 rounded-full bg-sage-100 text-sage-600 mx-auto flex items-center justify-center">
+                <i data-lucide="mic" class="w-7 h-7"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg">Дауысты мәтінге айналдыру</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Микрофонды қосып қазақ тілінде сөйлеңіз. Танылған мәтінді «Жансерік» чат-ботына жіберуге болады.</p>
+            <textarea id="voice-transcript-box" rows="4" placeholder="Мұнда сіздің сөзіңіз мәтінге айналады..." class="w-full p-3 rounded-2xl bg-beige-50 dark:bg-slate-900 border border-beige-300 dark:border-slate-600 text-sm"></textarea>
+            <div id="voice-status-text" class="text-xs font-semibold text-sage-600">Дайын</div>
+            <div class="flex flex-wrap justify-center gap-2">
+                <button onclick="startModalDictation()" class="btn-primary inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-sage-600 text-white text-xs font-bold">
+                    <i data-lucide="mic" class="w-4 h-4"></i> Жазуды бастау
+                </button>
+                <button onclick="sendVoiceToJanserik()" class="px-4 py-2.5 rounded-xl bg-blush-200 text-slate-900 text-xs font-bold">«Жансерікке» жіберу</button>
+                <button onclick="closeVoiceNoteModal()" class="px-4 py-2.5 rounded-xl bg-beige-100 dark:bg-slate-700 text-xs font-bold">Жабу</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- «ЖАНСЕРІК» AI ЧАТ-БОТ (ТӨМЕНГІ ОҢ ЖАҚ БҰРЫШТА) -->
+    <div class="fixed bottom-5 right-5 z-50 flex flex-col items-end">
+        <div id="janserik-chat-window" class="hidden mb-3 w-[calc(100vw-2.5rem)] sm:w-[400px] bg-white dark:bg-slate-800 rounded-3xl shadow-2xl border border-sage-200 dark:border-slate-700 overflow-hidden flex flex-col max-h-[78vh]">
+            <div class="bg-gradient-to-r from-sage-700 to-sage-600 text-white p-4 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-2xl bg-white/20 flex items-center justify-center">
+                        <i data-lucide="bot" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <div class="font-display font-bold text-base leading-tight">Жансерік AI</div>
+                        <div class="text-[11px] text-sage-100">Қазақтілді психологиялық көмекші</div>
+                    </div>
+                </div>
+                <button onclick="toggleJanserikChat()" class="p-1.5 rounded-xl hover:bg-white/20 transition" aria-label="Чатты жабу">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="bg-sage-50 dark:bg-slate-900 px-3 py-2 border-b border-sage-200/70 dark:border-slate-700 flex items-center justify-between gap-2 text-xs">
+                <span class="font-semibold text-slate-600 dark:text-slate-400">Мен:</span>
+                <div class="flex gap-1" id="chat-role-selector">
+                    <button onclick="setChatRole('Оқушы')" class="chat-role-btn px-2.5 py-1 rounded-lg bg-sage-600 text-white font-bold">Оқушы</button>
+                    <button onclick="setChatRole('Ата-ана')" class="chat-role-btn px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 font-semibold">Ата-ана</button>
+                    <button onclick="setChatRole('Мұғалім')" class="chat-role-btn px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 font-semibold">Мұғалім</button>
+                </div>
+            </div>
+
+            <div id="janserik-messages" class="p-4 space-y-3 overflow-y-auto flex-1 min-h-[250px] max-h-[340px] text-sm">
+                <div class="bg-sage-100/80 dark:bg-slate-700 p-3.5 rounded-2xl rounded-tl-none text-slate-800 dark:text-slate-100 space-y-1.5">
+                    <p>Сәлем! Мен — <strong>Жансерік</strong>, сенің жанашыр психологиялық көмекшіңмін. 💚</p>
+                    <p class="text-xs text-slate-600 dark:text-slate-300">Буллинг, стресс, эмоция, қарым-қатынас немесе бала тәрбиесі туралы сұрағыңды жаз немесе микрофон арқылы айт.</p>
+                </div>
+            </div>
+
+            <div class="px-3 py-2 bg-beige-50 dark:bg-slate-900/60 border-t border-beige-200 dark:border-slate-700 flex gap-1.5 overflow-x-auto">
+                <button onclick="sendQuickChat('Емтихан алдында қатты қобалжып тұрмын, не істесем болады?')" class="shrink-0 px-2.5 py-1 rounded-full bg-white dark:bg-slate-800 border border-sage-200 dark:border-slate-600 text-[11px] font-semibold hover:bg-sage-50">Емтихан қорқынышы</button>
+                <button onclick="sendQuickChat('Сыныпта буллингке тап болсам қалай әрекет ету керек?')" class="shrink-0 px-2.5 py-1 rounded-full bg-white dark:bg-slate-800 border border-sage-200 dark:border-slate-600 text-[11px] font-semibold hover:bg-sage-50">Буллинг</button>
+                <button onclick="sendQuickChat('Жасөспірім баламмен қалай сенімді тіл табысамын?')" class="shrink-0 px-2.5 py-1 rounded-full bg-white dark:bg-slate-800 border border-sage-200 dark:border-slate-600 text-[11px] font-semibold hover:bg-sage-50">Баламен диалог</button>
+            </div>
+
+            <form onsubmit="handleChatSubmit(event)" class="p-3 bg-white dark:bg-slate-800 border-t border-beige-200 dark:border-slate-700 flex items-center gap-2">
+                <button type="button" onclick="dictateIntoField('janserik-input')" class="p-2.5 rounded-xl bg-beige-100 dark:bg-slate-700 text-sage-700 dark:text-sage-300 hover:bg-sage-100 transition" title="Дауыспен сұрақ қою">
+                    <i data-lucide="mic" class="w-4 h-4"></i>
+                </button>
+                <input type="text" id="janserik-input" placeholder="Сұрағыңызды жазыңыз..." class="flex-1 px-3 py-2 rounded-xl bg-beige-50 dark:bg-slate-900 border border-beige-200 dark:border-slate-600 text-sm focus:outline-none focus:border-sage-600">
+                <button type="submit" class="btn-primary p-2.5 rounded-xl bg-sage-600 hover:bg-sage-700 text-white transition" aria-label="Жіберу">
+                    <i data-lucide="send" class="w-4 h-4"></i>
+                </button>
+            </form>
+
+            <div class="bg-blush-100 dark:bg-rose-950/70 px-3 py-1.5 text-[10px] text-center text-rose-900 dark:text-blush-200 font-semibold">
+                Шұғыл психологиялық көмек: <strong>111</strong> (тәулік бойы, тегін)
+            </div>
+        </div>
+
+        <button onclick="toggleJanserikChat()" class="btn-primary group flex items-center gap-2.5 px-5 py-3.5 rounded-full bg-gradient-to-r from-sage-700 to-sage-600 hover:from-sage-800 hover:to-sage-700 text-white shadow-xl border-2 border-white/80 dark:border-slate-700 transition transform hover:scale-105">
+            <span class="relative flex h-3 w-3">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blush-200 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-3 w-3 bg-blush-100"></span>
+            </span>
+            <i data-lucide="message-circle-heart" class="w-5 h-5"></i>
+            <span class="font-display font-bold text-sm">Жансерік AI</span>
+        </button>
+    </div>
+
+    <!-- ФУТЕР -->
+    <footer class="bg-white dark:bg-slate-800 border-t border-beige-200 dark:border-slate-700 mt-12 py-8 px-4 sm:px-6">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+            <div class="flex items-center gap-2">
+                <span class="font-display font-extrabold text-sage-700 dark:text-sage-300">«ЖАН ЖЫЛУЫ»</span>
+                <span>— Әр баланың жан дүниесіне жылулық сыйла!</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-4">
+                <span>Бірыңғай сенім телефоны: <strong class="text-rose-700 dark:text-blush-200">111</strong></span>
+                <span>Жедел жәрдем: <strong>103</strong></span>
+                <span>© 2026 Жан Жылуы</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT ЛОГИКАСЫ -->
+    <script>
+        // ==================== 1. КҮННІҢ ЖЫЛЫ СӨЗДЕРІ ====================
+        const DAILY_QUOTES = [
+            { text: "«Сен дәл қазіргі қалпыңда құндысың. Әрбір кішкентай қадамың — үлкен жеңістің бастамасы.»", author: "Жан Жылуы қолдау орталығы" },
+            { text: "«Баланың жүрегіне жол табу үшін алдымен оны үнсіз тыңдай білу керек.»", author: "Педагогикалық даналық" },
+            { text: "«Қиындықтар уақытша, ал сенің ішкі күшің мен мейірімің мәңгілік.»", author: "Жансерік AI кеңесі" },
+            { text: "«Қателесуден қорықпа — әрбір қателік жаңа тәжірибе мен өсудің баспалдағы.»", author: "Жан Жылуы қолдау орталығы" },
+            { text: "«Жылы сөз жанды емдейді, ал шынайы қолдау қанат бітіреді.»", author: "Қазақ халық даналығы" }
+        ];
+        let currentQuoteIdx = 0;
+
+        // ==================== 2. ПСИХОЛОГИЯЛЫҚ ПРОФИЛАКТИКА: 15 ТОЛЫҚ ТАҚЫРЫП ====================
+        const PREVENTION_LESSONS = [
+            {
+                id: "bullying",
+                num: 1,
+                title: "1. Буллингтің алдын алу",
+                duration: "8 мин • Бейнесабақ",
+                youtubeId: "",
+                keyPoints: [
+                    "Буллинг — бір адамға немесе топқа қасақана, жүйелі түрде жасалатын психологиялық не физикалық қысым.",
+                    "Жәбірленуші ешқашан кінәлі емес! Көмек сұрау — әлсіздік емес, батылдық.",
+                    "Бақылаушылардың бейтарап қалмай, жәбірленушіні қолдауы буллингті бірден тоқтатады."
+                ],
+                summary: "Мектеп ортасындағы әлімжеттік пен шеттетудің түрлерін ажырату, жеке шекараны қорғау және сенімді ересектерден немесе 111 қызметінен көмек сұрау алгоритмі.",
+                quiz: [
+                    { q: "Буллингтің қарапайым жанжалдан басты айырмашылығы неде?", opts: ["Бір рет болатын келіспеушілік", "Жүйелі түрде қайталануы және күш теңсіздігі", "Тек ойын кезінде болуы"], ans: 1 },
+                    { q: "Буллинг жағдайында кім жауапты?", opts: ["Жәбірленуші оқушы", "Қысым көрсетуші агрессор тарап", "Ешкім"], ans: 1 },
+                    { q: "Сыныптасыңа қысым жасалып жатқанын көрсең не істеу керек?", opts: ["Видеоға түсіру", "Бейтарап қалу", "Жәбірленушіні қолдап, мұғалімге/психологқа хабарлау"], ans: 2 },
+                    { q: "Буллингке тап болғанда ең алғашқы дұрыс қадам:", opts: ["Үндемей іште сақтау", "Ата-анаға немесе мектеп психологына ашық айту", "Жауап ретінде агрессия көрсету"], ans: 1 },
+                    { q: "Қазақстандағы тәулік бойы жұмыс істейтін тегін сенім телефоны:", opts: ["111", "102", "109"], ans: 0 }
+                ]
+            },
+            {
+                id: "cyberbullying",
+                num: 2,
+                title: "2. Кибербуллинг",
+                duration: "7 мин • Бейнесабақ",
+                youtubeId: "",
+                keyPoints: [
+                    "Кибербуллинг — әлеуметтік желілер, мессенджерлер және ойын чаттары арқылы қорлау, жала жабу немесе фото тарату.",
+                    "Алгоритм: Жауап берме → Дәлелді скриншот жаса → Агрессорды бұғатта → Ересектерге хабарла.",
+                    "Жеке фотосуреттер мен құпиясөздерді ешкімге, тіпті жақын досыңа да жіберме."
+                ],
+                summary: "Цифрлық кеңістіктегі қудалаудан қорғану, дәлелдерді сақтау, аккаунт қауіпсіздігін баптау және онлайн троллингке эмоционалды ермеу тәсілдері.",
+                quiz: [
+                    { q: "Кибербуллинг кезінде ең алдымен не істеу маңызды?", opts: ["Ашуланып жауап жазу", "Хат-хабарларды скриншот жасап сақтау", "Телефонды лақтырып тастау"], ans: 1 },
+                    { q: "Анонимді парақшадан қорқыту хабарламасы келсе не істейміз?", opts: ["Скриншот сақтап, аккаунтты бұғаттап, ата-анаға көрсетеміз", "Сұраған ақшасын жібереміз", "Ешкімге айтпаймыз"], ans: 0 },
+                    { q: "Онлайн агрессордың басты мақсаты не?", opts: ["Сенің эмоционалды реакцияңды (қорқыныш, ашу) тудыру", "Дос болу", "Көмектесу"], ans: 0 },
+                    { q: "Кибербуллингке қатысты заңдық жауапкершілік бар ма?", opts: ["Жоқ, интернетте бәрі рұқсат", "Иә, қорлау мен жала жабу үшін заң алдында жауапкершілік қарастырылған", "Тек ересектерге бар"], ans: 1 },
+                    { q: "Жеке деректерді қорғау үшін қандай баптау қосу керек?", opts: ["Парақшаны жабық (приват) режимге қою және екі факторлы қорғаныс", "Құпиясөзді бәріне айту", "Мекенжайды жариялау"], ans: 0 }
+                ]
+            },
+            {
+                id: "suicide_prevention",
+                num: 3,
+                title: "3. Суицидтің алдын алу",
+                duration: "9 мин • Бейнесабақ",
+                youtubeId: "",
+                keyPoints: [
+                    "Өмірлік құндылықтар: Әрбір адамның өмірі қайталанбас және аса құнды. Кез келген дағдарыс — уақытша күй.",
+                    "Егер досың «Мен ешкімге керек емеспін», «Бәрінен шаршадым» десе, оны жалғыз қалдырмай, ересектерге дереу хабарла.",
+                    "Шұғыл тегін көмек: 111 (Отбасы және балаларды қолдау), 150 (Ұлттық сенім желісі), 103."
+                ],
+                summary: "Қиын эмоционалды дағдарыс сәттерінде ішкі тірек табу, өмірлік құндылықтарды сезіну, айналадағы достардың дабыл белгілерін байқау және кәсіби психологиялық көмекке жүгіну.",
+                quiz: [
+                    { q: "Қиындық пен жан ауыруы сезілген сәтте ең дұрыс әрекет қандай?", opts: ["Жалғыз қалып тұйықталу", "Сенімді ересекпен, психологпен сөйлесу немесе 111 нөміріне қоңырау шалу", "Барлық сезімді жасыру"], ans: 1 },
+                    { q: "Досыңның мінез-құлқы күрт өзгеріп, өмірден түңілетін сөздер айтса не істеу керек?", opts: ["Мән бермеу", "Оны мұқият тыңдап, дереу ата-анасына немесе мектеп психологына айту", "Мазақ ету"], ans: 1 },
+                    { q: "Психологиялық көмек сұрау нені білдіреді?", opts: ["Өз өміріне деген жауапкершілік пен батылдықты", "Әлсіздікті", "Ұят нәрсені"], ans: 0 },
+                    { q: "Қиын сәтте адамға қандай ресурс көмектеседі?", opts: ["Жақын адамдардың қолдауы, сүйікті іс, болашақ мақсаттар және маман кеңесі", "Оқшаулану", "Өзін кінәлау"], ans: 0 },
+                    { q: "Қазақстанда балалар мен жасөспірімдерге тегін психологиялық көмек көрсететін бірыңғай нөмір:", opts: ["111", "104", "112"], ans: 0 }
+                ]
+            },
+            {
+                id: "juvenile_law",
+                num: 4,
+                title: "4. Құқық бұзушылықтың алдын алу",
+                duration: "7 мин • Бейнесабақ",
+                youtubeId: "",
+                keyPoints: [
+                    "Құқықтық сауаттылық — өз құқығыңды білу ғана емес, өзгенің құқығы мен заң талаптарын құрметтеу.",
+                    "ҚР заңнамасы бойынша 14 жастан бастап ауыр қылмыстар үшін, 16 жастан бастап әкімшілік және қылмыстық жауапкершілік басталады.",
+                    "Топтық қысымға ермеу («Бәрі істеп жатыр ғой» деген сылтау жауапкершіліктен босатпайды)."
+                ],
+                summary: "Жасөспірімдер арасындағы құқық бұзушылықтың себептері, заң алдындағы жауапкершілік жасы, түнгі уақыттағы шектеулер және саналы таңдау жасау дағдысы.",
+                quiz: [
+                    { q: "ҚР заңы бойынша жалпы қылмыстық жауапкершілік неше жастан басталады?", opts: ["16 жастан (ауыр қылмыстар үшін 14 жастан)", "18 жастан ғана", "12 жастан"], ans: 0 },
+                    { q: "Кәмелетке толмағандарға заңды өкілінсіз түнгі уақытта көшеде жүруге қай уақыттан бастап тыйым салынады?", opts: ["Сағат 23:00-ден таңғы 06:00-ге дейін", "Сағат 19:00-ден", "Шектеу жоқ"], ans: 0 },
+                    { q: "Достарың заңсыз әрекетке шақырса ең дұрыс жауап қандай?", opts: ["«Жоқ, мен бұған қатыспаймын» деп нық бас тарту", "Қорқып келісу", "Бақылап тұру"], ans: 0 },
+                    { q: "Біреудің затын рұқсатсыз алу немесе бүлдіру не болып саналады?", opts: ["Құқық бұзушылық", "Жай қалжың", "Ойын"], ans: 0 },
+                    { q: "Саналы азаматтың басты қасиеті:", opts: ["Өз әрекетінің салдарын алдын ала болжап, жауапкершілік алу", "Басқаларды кінәлау", "Заңды елемеу"], ans: 0 }
+                ]
+            },
+            {
+                id: "violence_prevention",
+                num: 5,
+                title: "5. Зорлық-зомбылықтың алдын алу",
+                duration: "8 мин • Бейнесабақ",
+                youtubeId: "",
+                keyPoints: [
+                    "Зорлық-зомбылықтың түрлері: физикалық, психологиялық (эмоционалды), экономикалық және киберзорлық.",
+                    "«Менің денем — менің шекарам»: Ешкімнің саған қол көтеруге немесе жағымсыз тиісуге құқығы жоқ.",
+                    "Қауіп төнгенде «Жоқ! Тоқтат!» деп қатты айтып, қауіпсіз жерге кету және ересектерге хабарлау керек."
+                ],
+                summary: "Тұрмыстық және мектептегі зорлық-зомбылық белгілерін тану, жеке дене және психологиялық шекараны қорғау, дағдарыс орталықтары мен 111 желісінің көмегі.",
+                quiz: [
+                    { q: "Тұрақты түрде айқайлау, қорқыту және кемсіту зорлық-зомбылықтың қай түріне жатады?", opts: ["Психологиялық (эмоционалды) зорлық-зомбылық", "Физикалық", "Ешқайсысына"], ans: 0 },
+                    { q: "Жеке шекара бұзылған жағдайда не істеу керек?", opts: ["Үндемей шыдау", "Нық түрде «Жоқ» деп айтып, сенімді ересекке/маманға хабарлау", "Өзін кінәлау"], ans: 1 },
+                    { q: "Зорлық-зомбылықты ақтауға бола ма?", opts: ["Жоқ, ешқандай жағдайда ақтауға болмайды", "Кейде болады", "Тек ашуланғанда"], ans: 0 },
+                    { q: "Қауіпсіз орта дегеніміз не?", opts: ["Әр адамның ар-намысы мен дене қауіпсіздігі қорғалған орта", "Бәрі қорқып жүретін орта", "Ережесіз орта"], ans: 0 },
+                    { q: "Отбасында немесе көшеде зорлық көрген бала қайда жүгіне алады?", opts: ["Мектеп психологына, полицияға (102) және 111 сенім телефонына", "Ешқайда", "Тек әлеуметтік желіге"], ans: 0 }
+                ]
+            },
+            {
+                id: "bad_habits",
+                num: 6,
+                title: "6. Зиянды әдеттердің алдын алу",
+                duration: "7 мин • Бейнесабақ",
+                youtubeId: "",
+                keyPoints: [
+                    "Вейп, энергетикалық сусындар, темекі және психоактивті заттар жасөспірімнің дамып келе жатқан миы мен жүрегіне тікелей зиян тигізеді.",
+                    "Тәуелділік «бір рет көрейінші» деген қызығушылықтан басталады.",
+                    "Салауатты балама: спорт, музыка, шығармашылық, таза ауада серуен және шынайы достық."
+                ],
+                summary: "Вейпинг, энергетиктер мен зиянды әдеттердің ағзаға әсері, құрдастар қысымына «Жоқ» деп айту техникалары және дофаминді пайдалы жолмен алу.",
+                quiz: [
+                    { q: "Электронды темекі (вейп) ағзаға қауіпсіз бе?", opts: ["Иә, зиянсыз", "Жоқ, құрамындағы никотин мен химиялық заттар өкпе мен миға ауыр зиян тигізеді", "Тек хош иісті бу"], ans: 1 },
+                    { q: "Энергетикалық сусындарды жиі ішу неге әкеледі?", opts: ["Жүрек соғысының бұзылуына, ұйқысыздыққа және жүйке жүйесінің сарқылуына", "Күш-қуатты мәңгі арттырады", "Еш әсері жоқ"], ans: 0 },
+                    { q: "Біреу зиянды зат ұсынғанда сенімді бас тарту тәсілі:", opts: ["«Рақмет, маған керек емес, мен өз денсаулығымды таңдаймын»", "Ұялып келісу", "Сылтау іздеп өтірік айту"], ans: 0 },
+                    { q: "Табиғи қуаныш гормонын (дофамин) қалай арттыруға болады?", opts: ["Спортпен шұғылдану, сүйікті хобби және жетістікке жету арқылы", "Энергетик ішу арқылы", "Түнімен телефон қарау арқылы"], ans: 0 },
+                    { q: "Тәуелділіктің басты белгісі қандай?", opts: ["Адамның өз әрекетін бақылай алмай, зиянды әдетке тәуелді болып қалуы", "Спортқа қызығу", "Кітап оқу"], ans: 0 }
+                ]
+            },
+            {
+                id: "stress",
+                num: 7,
+                title: "7. Стресс және мазасыздық",
+                duration: "6 мин • Бейнесабақ",
+                youtubeId: "",
+                keyPoints: [
+                    "Орташа қобалжу — ағзаның маңызды іске дайындалу реакциясы.",
+                    "«4-7-8» тыныс алу техникасы жүрек соғысын 1 минутта қалыпқа келтіреді.",
+                    "«5-4-3-2-1» жерге тұрақтану (grounding) әдісі кенеттен болған үрейді басады."
+                ],
+                summary: "БЖБ, ТЖБ және ҰБТ алдындағы қорқынышты жеңу, кортизол деңгейін төмендету және зейінді шоғырландыру тәсілдері.",
+                quiz: [
+                    { q: "Қатты мазасызданған кезде миды тыныштандыратын ең жылдам тәсіл:", opts: ["Баяу және терең тыныс алу", "Әлеуметтік желіні үздіксіз қарау", "Түні бойы ұйықтамау"], ans: 0 },
+                    { q: "Помодоро техникасы бойынша оқу мен үзіліс уақыты қандай?", opts: ["25 мин оқу, 5 мин үзіліс", "3 сағат үзіліссіз оқу", "5 мин оқу, 25 мин демалыс"], ans: 0 },
+                    { q: "Стресс кезінде бөлінетін негізгі гормон қалай аталады?", opts: ["Кортизол", "Мелатонин", "Инсулин"], ans: 0 },
+                    { q: "Емтихан алдындағы түнде ең пайдалы әрекет:", opts: ["Толыққанды 7-8 сағат ұйықтау", "Таңға дейін конспект жаттау", "Энергетикалық сусын ішу"], ans: 0 },
+                    { q: "«5-4-3-2-1» техникасы не үшін қолданылады?", opts: ["Назарды осы сәтке қайтарып, үрей мен мазасыздықты басу үшін", "Математика есептеу үшін", "Ұйықтау үшін"], ans: 0 }
+                ]
+            },
+            {
+                id: "emotional_intelligence",
+                num: 8,
+                title: "8. Эмоциялық интеллект",
+                duration: "7 мин • Бейнесабақ",
+                youtubeId: "",
+                keyPoints: [
+                    "Эмоциялық интеллект (EQ) — өз сезімдеріңді тану, басқару және өзгелердің күйін түсіну (эмпатия).",
+                    "«Жаман» эмоция болмайды: ашу да, мұң да, қорқыныш та бізге маңызды сигнал береді.",
+                    "Сезімді басып тастау емес, оны сөзбен атау («Мен қазір ренжіп тұрмын») эмоцияның қарқынын 50%-ға азайтады."
+                ],
+                summary: "Эмоциялар әліппесі, ашу мен ренішті экологиялық таза жолмен шығару және эмпатия дағдыларын дамыту.",
+                quiz: [
+                    { q: "Эмоциялық интеллект (EQ) дегеніміз не?", opts: ["Тек математикалық есеп шығару", "Өз сезімдеріңді тану, басқару және басқа адамдарға эмпатия таныту", "Ешқашан жыламау"], ans: 1 },
+                    { q: "Қатты ашуланған сәтте не істеу тиімді?", opts: ["Айқайлап зат лақтыру", "Үзіліс алып, 10-ға дейін санау және терең тыныс алу", "Іште сақтап кек алу"], ans: 1 },
+                    { q: "Эмпатия дегеніміз не?", opts: ["Басқа адамның сезімі мен жағдайын түсініп, жанашырлық таныту", "Басқаларды сынау", "Тек өзін ойлау"], ans: 0 },
+                    { q: "«Мен қазір қобалжып тұрмын» деп сезімді атау неге пайдалы?", opts: ["Мидың рационалды бөлігін іске қосып, эмоцияны басқаруға көмектеседі", "Пайдасы жоқ", "Әлсіздік көрсетеді"], ans: 0 },
+                    { q: "Қуаныш пен ризашылық сезімін дамыту үшін не істеуге болады?", opts: ["Күн сайын «Алғыс күнделігіне» 3 жақсы сәтті жазу", "Тек кемшіліктерді іздеу", "Ештеңеге қуанбау"], ans: 0 }
+                ]
+            },
+            {
+                id: "adolescent_psychology",
+                num: 9,
+                title: "9. Жасөспірімдер психологиясы",
+                duration: "8 мин • Бейнесабақ",
+                youtubeId: "",
+                keyPoints: [
+                    "11–17 жас — «Мен кіммін?» деген өзіндік сәйкестікті іздеу және ересектікке өту кезеңі.",
+                    "Көңіл күйдің құбылмалы болуы мидың префронтальды қыртысының әлі де дамып жатқанымен байланысты.",
+                    "Құрдастардың пікірі маңызды болғанымен, өзіңнің ішкі құндылықтарың басты бағдар болуы тиіс."
+                ],
+                summary: "Жасөспірім шақтағы физиологиялық және психологиялық өзгерістер, құрдастар ортасындағы орны және өзін-өзі тану жолы.",
+                quiz: [
+                    { q: "Жасөспірімдік кезеңнің басты психологиялық міндеті қандай?", opts: ["Өзін-өзі тану, жеке тұлғалық шекара мен құндылықтарды қалыптастыру", "Тек ойын ойнау", "Бәріне ұқсау"], ans: 0 },
+                    { q: "Көңіл күйдің тез өзгеруі немен байланысты?", opts: ["Гормоналды және жүйке жүйесінің қайта құрылуымен", "Тек еркелікпен", "Ештеңемен"], ans: 0 },
+                    { q: "Нағыз достықтың басты белгісі қандай?", opts: ["Өзара құрмет, сенім және қиындықта қолдау", "Зиянды істерге итермелеу", "Тек пайда үшін араласу"], ans: 0 },
+                    { q: "Жасөспірім өзін түсінбейтіндей сезінгенде не көмектеседі?", opts: ["Күнделік жүргізу, шығармашылық және психологпен сөйлесу", "Бәрінен ренжу", "Тұйықталу"], ans: 0 },
+                    { q: "Топтың пікірі өз құндылықтарыңа қайшы келсе не істеу керек?", opts: ["Өз ұстанымыңа адал болу", "Топқа ілесіп қателік жасау", "Үндемей келісу"], ans: 0 }
+                ]
+            },
+            {
+                id: "family_upbringing",
+                num: 10,
+                title: "10. Отбасылық тәрбие",
+                duration: "8 мин • Бейнесабақ",
+                youtubeId: "",
+                keyPoints: [
+                    "Отбасы — баланың ең алғашқы қауіпсіздік аймағы және мінез-құлық үлгісі.",
+                    "Шартсыз махаббат: баланы тек «бестік» алғаны үшін емес, бар болмысы үшін жақсы көру.",
+                    "Отбасылық дәстүрлер мен ашық әңгімелесу ұрпақтар арасындағы алшақтықты жояды."
+                ],
+                summary: "Ата-ана мен бала арасындағы сенімді қарым-қатынас, отбасылық шекаралар, бірлескен уақыт және қолдау мәдениеті.",
+                quiz: [
+                    { q: "Шартсыз махаббат дегеніміз не?", opts: ["Баланы бағасы мен жетістігіне қарамастан қабылдау және жақсы көру", "Тек жақсы оқыса ғана мақтау", "Барлық тілегін орындау"], ans: 0 },
+                    { q: "Отбасындағы жанжалды шешудің ең тиімді жолы:", opts: ["Бір-бірін айыптамай, сезімдерді сабырмен талқылау", "Үнсіз ренжіп жүру", "Айқайлау"], ans: 0 },
+                    { q: "Отбасылық кешкі ас немесе ортақ серуен не үшін маңызды?", opts: ["Эмоционалды жақындық пен сенімді нығайтады", "Уақыт өткізу үшін ғана", "Маңызы жоқ"], ans: 0 },
+                    { q: "Балаға жауапкершілікті қалай үйретуге болады?", opts: ["Жасына сай үй шаруасы мен шешім қабылдау құқығын беру арқылы", "Бәрін орнына істеп беру арқылы", "Үнемі ұрысу арқылы"], ans: 0 },
+                    { q: "Ата-ананың ең үлкен тәрбие құралы не?", opts: ["Өзінің жеке үлгісі мен мінез-құлқы", "Қатаң жаза", "Қымбат сыйлықтар"], ans: 0 }
+                ]
+            },
+            {
+                id: "career_guidance",
+                num: 11,
+                title: "11. Кәсіби бағдар беру",
+                duration: "8 мин • Бейнесабақ",
+                youtubeId: "",
+                keyPoints: [
+                    "Мамандық таңдау формуласы: «ҚАЛАЙМЫН» (қызығушылық) + «ҚОЛЫМНАН КЕЛЕДІ» (қабілет) + «ҚАЖЕТ» (еңбек нарығы).",
+                    "Климов жіктемесі: Адам-Адам, Адам-Техника, Адам-Табиғат, Адам-Белгі жүйесі, Адам-Көркем образ.",
+                    "Мамандықты сәнге немесе біреудің ықпалына ермей, өз бейімділігіңе сай таңда."
+                ],
+                summary: "Болашақ мамандықты саналы таңдау формуласы, заманауи трендтегі кәсіптер және жеке қабілеттерді анықтау.",
+                quiz: [
+                    { q: "Саналы мамандық таңдаудың үш негізгі тірегі қандай?", opts: ["Қалаймын, Қолымнан келеді, Қажет", "Ақша, Сән, Достар", "Оңай, Жақын, Тез"], ans: 0 },
+                    { q: "Психолог, мұғалім, дәрігер мамандықтары қай типке жатады?", opts: ["Адам — Адам", "Адам — Техника", "Адам — Белгі жүйесі"], ans: 0 },
+                    { q: "Мамандық таңдаудағы жиі кездесетін қателік қандай?", opts: ["Өз қызығушылығын ескермей, тек досына еріп таңдау", "Қабілетін зерттеу", "Мамандармен сұхбаттасу"], ans: 0 },
+                    { q: "«Soft skills» (икемді дағдылар) дегеніміз не?", opts: ["Коммуникация, командамен жұмыс, сыни ойлау және бейімделгіштік", "Тек компьютер жөндеу", "Дене күші"], ans: 0 },
+                    { q: "Болашақ мамандықты сынап көрудің ең жақсы жолы:", opts: ["Үйірмелерге, волонтерлікке және кәсіби сынамаларға қатысу", "Тек армандап отыру", "Ештеңе істемеу"], ans: 0 }
+                ]
+            },
+            {
+                id: "school_adaptation",
+                num: 12,
+                title: "12. Мектепке бейімделу",
+                duration: "6 мин • Бейнесабақ",
+                youtubeId: "",
+                keyPoints: [
+                    "1-сынып, 5-сынып (орта буынға өту) және жаңа мектепке ауысу — бейімделу кезеңдері.",
+                    "Жаңа ортаға үйренуге орта есеппен 3–6 апта уақыт қажет — өзіңе уақыт бер.",
+                    "Танысудың оңай жолы: күлімсіреу, есімін сұрау және ортақ қызығушылық табу."
+                ],
+                summary: "Жаңа сыныпқа, жаңа мұғалімдерге және оқу талаптарына жеңіл бейімделу, жаңа достар табу және оқу режимін ұйымдастыру.",
+                quiz: [
+                    { q: "Жаңа мектепке немесе 5-сыныпқа бейімделу орта есеппен қанша уақыт алады?", opts: ["3-6 апта", "1 күн", "2 жыл"], ans: 0 },
+                    { q: "Жаңа сыныпта достар табудың ең тиімді жолы:", opts: ["Ашық болу, сәлемдесу және сынып іс-шараларына қатысу", "Бұрышта жалғыз отыру", "Бәрін сынау"], ans: 0 },
+                    { q: "Сабақ кестесі мен тапсырмалар көбейгенде не көмектеседі?", opts: ["Күн тәртібін құру және тапсырмаларды уақытылы орындау", "Тапсырмаларды жинап қою", "Сабақтан қалу"], ans: 0 },
+                    { q: "Бейімделу кезінде қобалжу болса кімнен көмек сұрауға болады?", opts: ["Сынып жетекшісінен, ата-анадан және мектеп психологынан", "Ешкімнен", "Көшедегі бейтаныс адамнан"], ans: 0 },
+                    { q: "Сәтті бейімделудің басты белгісі:", opts: ["Оқушының мектепке жақсы көңіл күймен баруы және өзін қауіпсіз сезінуі", "Тек үздік баға алу", "Үндемей жүру"], ans: 0 }
+                ]
+            },
+            {
+                id: "self_esteem",
+                num: 13,
+                title: "13. Өзін-өзі бағалау",
+                duration: "7 мин • Бейнесабақ",
+                youtubeId: "",
+                keyPoints: [
+                    "Салауатты өзін-өзі бағалау — өз кемшіліктеріңді қабылдай отырып, мықты тұстарыңды бағалау.",
+                    "Өзіңді тек кешегі өзіңмен салыстыр, әлеуметтік желідегі мінсіз бейнелермен емес.",
+                    "Ішкі сыншыны «Мен үйреніп жатырмын» деген қолдаушы дауысқа ауыстыр."
+                ],
+                summary: "Өзіне деген сенімділікті нығайту, сын мен қорлауды ажырату және өз жетістіктерін мойындау жаттығулары.",
+                quiz: [
+                    { q: "Салауатты өзін-өзі бағалау дегеніміз не?", opts: ["Өзін бәрінен жоғары қою", "Өз күшті және әлсіз жақтарын шынайы қабылдау", "Өзін үнемі сынау"], ans: 1 },
+                    { q: "Өзіне сенімділікті арттыратын пайдалы әдет:", opts: ["Күн сайын 3 жетістігіңді жазып отыру", "Қателіктерді үнемі еске алу", "Басқаларға еліктеу"], ans: 0 },
+                    { q: "Сындарлы пікір мен қорлаудың айырмашылығы неде?", opts: ["Сын әрекетті жақсартуға бағытталған, ал қорлау тұлғаны кемсітеді", "Екеуі бірдей", "Сын әрқашан айқаймен айтылады"], ans: 0 },
+                    { q: "«Жоқ» деп айта білу нені білдіреді?", opts: ["Дөрекілікті", "Өз жеке шекараң мен уақытыңды құрметтеуді", "Доссыз қалуды"], ans: 1 },
+                    { q: "Жаңа істі бастаудан қорыққанда не көмектеседі?", opts: ["Үлкен мақсатты кішкентай қадамдарға бөлу", "Мүлде бастамау", "Бәрі мінсіз болғанша күту"], ans: 0 }
+                ]
+            },
+            {
+                id: "communication_culture",
+                num: 14,
+                title: "14. Қарым-қатынас мәдениеті",
+                duration: "6 мин • Бейнесабақ",
+                youtubeId: "",
+                keyPoints: [
+                    "«Сен-хабарлама» («Сен үнемі кешігесің!») ұрыс тудырады, ал «Мен-хабарлама» («Мен алаңдаймын») түсіністік әкеледі.",
+                    "Белсенді тыңдау — сұхбаттасушыны бөлмей, телефонға қарамай тыңдау.",
+                    "Құрмет пен сыпайылық — кез келген ортада есік ашатын алтын кілт."
+                ],
+                summary: "Достармен, ата-анамен және мұғалімдермен тиімді диалог құру, «Мен-хабарлама» техникасы және жанжалсыз сөйлесу мәдениеті.",
+                quiz: [
+                    { q: "«Мен-хабарлама» үлгісіне қай сөйлем жатады?", opts: ["Сен мені ешқашан тыңдамайсың!", "Сөзімді бөлгенде, мен өз ойымды жеткізе алмай ренжимін", "Сенің кесіріңнен бәрі бүлінді"], ans: 1 },
+                    { q: "Белсенді тыңдаудың белгісі қандай?", opts: ["Сөйлеп жатқан адамды бөлу", "Телефонға қарап отыру", "Мұқият тыңдап, түсінгеніңді нақтылау"], ans: 2 },
+                    { q: "Жанжал кезінде ең тиімді стратегия қайсы?", opts: ["Ынтымақтастық (екеуіне де тиімді шешім іздеу)", "Агрессия көрсету", "Мәселені мүлде елемеу"], ans: 0 },
+                    { q: "Пікірталас кезінде мәдениетті адам қалай сөйлейді?", opts: ["Адамның жеке басына тиіспей, тек тақырып бойынша дәлел келтіреді", "Дауыс көтереді", "Мазақтайды"], ans: 0 },
+                    { q: "Кешірім сұрау не үшін маңызды?", opts: ["Әлсіздікті көрсету үшін", "Қарым-қатынастағы сенімді қалпына келтіру үшін", "Тек ереже болғандықтан"], ans: 1 }
+                ]
+            },
+            {
+                id: "internet_safety",
+                num: 15,
+                title: "15. Интернет қауіпсіздігі",
+                duration: "7 мин • Бейнесабақ",
+                youtubeId: "",
+                keyPoints: [
+                    "Цифрлық із: Интернетке жарияланған кез келген фото мен пікір желіден ешқашан толық өшпейді.",
+                    "Фишинг пен алаяқтар: Күмәнді сілтемелерге өтпе, SMS-кодтар мен банк картасының деректерін ешкімге берме.",
+                    "Желідегі бейтаныс адамдармен шынайы өмірде ата-ананың рұқсатынсыз кездеспе."
+                ],
+                summary: "Цифрлық сауаттылық, жеке деректерді қорғау, интернет алаяқтарынан сақтану және желідегі қауіпсіз мінез-құлық ережелері.",
+                quiz: [
+                    { q: "Күрделі әрі қауіпсіз құпиясөз қандай болуы керек?", opts: ["12345678", "Кемінде 10 таңбадан, бас және кіші әріптерден, сандар мен белгілерден тұратын", "Өз туған күнің"], ans: 1 },
+                    { q: "«Сен ұтыс жеңіп алдың, мына сілтемеге өтіп кодты жаз» деген хабарлама келсе не істейміз?", opts: ["Сілтемеге өтпейміз, бұл — фишинг (алаяқтық)", "Бірден кодты жазамыз", "Достарға таратамыз"], ans: 0 },
+                    { q: "Әлеуметтік желіде танысқан бейтаныс адам кездесуге шақырса не істеу керек?", opts: ["Жалғыз бару", "Бас тартып, бұл туралы міндетті түрде ата-анаға айту", "Мекенжайды жіберу"], ans: 1 },
+                    { q: "Цифрлық із дегеніміз не?", opts: ["Пайдаланушының интернетте қалдырған барлық әрекеттері, фотолары мен жазбалары", "Телефонның ізі", "Вирус түрі"], ans: 0 },
+                    { q: "Қоғамдық тегін Wi-Fi желісіне қосылғанда неден сақ болу керек?", opts: ["Жеке кабинеттерге және банк қосымшаларына кірмеу керек", "Ештеңеден", "Барлық құпиясөзді сақтау керек"], ans: 0 }
+                ]
+            }
+        ];
+
+        // ==================== 3. МЕДИТАЦИЯ: ДИКТОР МӘТІНДЕРІ (3 ДАЙЫН СЦЕНАРИЙ) ====================
+        const MEDITATION_SCRIPTS = [
+            {
+                id: "ms1",
+                title: "1. «Ішкі тыныштық аралы»",
+                duration: "3 минут • Базалық релакс",
+                text: "Сәлем, достым... Қазір бір сәтке барлық уайым мен асығыстықты шетке ысырып қой. [кідіріс: 3 сек]\n\nОрындыққа ыңғайланып отыр да, арқаңды тік ұста, бірақ иықтарыңды бос жібер. Қаласаң, көзіңді жайлап жұм. [кідіріс: 4 сек]\n\nЕнді назарыңды тыныс алуыңа аудар. Мұрынмен терең, баяу тыныс ал... ішіңе таза, салқын ауа кіріп жатқанын сезін... [кідіріс: 4 сек] Енді ауызбен жайлап дем шығар. Деммен бірге бойыңдағы барлық ауырлық пен шаршау шығып кетсін. [кідіріс: 5 сек]\n\nТағы бір рет терең тыныс ал... бір, екі, үш, төрт... [кідіріс: 4 сек] Және баяу дем шығар... [кідіріс: 5 сек]\n\nҚазір өзіңді ең қауіпсіз, ең жайлы жерде тұрмын деп елестет. Бұл — сенің ішкі тыныштық аралың. Мұнда ешкім асықтырмайды, ешкім сынамайды. Сен дәл қазір бар болмысыңмен жеткіліктісің. [кідіріс: 5 сек]\n\nЕнді қолыңның саусақтарын ақырын қимылдат. Терең тыныс алып, көзіңді аш. Бүгінгі күніңе сабыр мен жылулық серік болсын!"
+            },
+            {
+                id: "ms2",
+                title: "2. «Емтихан алдындағы сенімділік»",
+                duration: "2 минут • Жедел тыныштану",
+                text: "Дәл қазір жүрегің сәл жиі соғып тұрса, бұл — қалыпты жағдай. Денең маңызды іске дайындалып жатыр. [кідіріс: 3 сек]\n\nЕкі табаныңды еденге нық тіре. Жердің сені қалай ұстап тұрғанын сезін. Иықтарыңды төмен түсір, қабағыңды жаз. [кідіріс: 4 сек]\n\nМұрынмен 4 секунд бойы терең тыныс ал... бір, екі, үш, төрт... [кідіріс: 4 сек] Тынысыңды 4 секунд ұстап тұр... [кідіріс: 4 сек] Енді 6 секунд бойы ауызбен баяу дем шығар... [кідіріс: 6 сек]\n\nІшіңнен сеніммен қайтала: «Мен дайынмын. Мен қолымнан келгеннің бәрін жасаймын. Қателесу — үйренудің табиғи бөлігі. Менің білімім мен ойым маған көмектеседі». [кідіріс: 4 сек]\n\nТерең дем ал да, нық сеніммен алға қадам бас. Сенің қолыңнан келеді!"
+            },
+            {
+                id: "ms3",
+                title: "3. «Кешкі босаңсу және алғыс»",
+                duration: "4 минут • Ұйқы алдындағы тыныштық",
+                text: "Бүгінгі күн аяқталуға жақын. Барлық істер мен уайымдарды ертеңге қалдырып, өзіңе демалуға рұқсат бер. [кідіріс: 3 сек]\n\nЫңғайланып жайғас. Басыңнан бастап табаныңа дейін денеңді кезекпен босаңсыт. Маңдайың босаңсиды... жағың мен мойның босаңсиды... иықтарың ауырлап, төмен түседі... [кідіріс: 5 сек]\n\nҚолдарың мен аяқтарыңа жылы толқын тарап жатқанын сезін. Мұрынмен баяу дем ал... және ұзақ, жұмсақ дем шығар... [кідіріс: 5 сек]\n\nБүгінгі күннің ішінен кішкентай болса да бір жақсы сәтті есіңе түсір. Жылы сөз, әдемі көрініс немесе өзіңнің кішкентай еңбегің... Осы сәт үшін өзіңе және өмірге алғыс айт. [кідіріс: 5 сек]\n\nТыныштық сенің ішіңде. Жайлы демал..."
+            }
+        ];
+
+        // ==================== 4. ӘДІСТЕМЕЛІК ҚОРЖЫН: ТОЛЫҚ БАҒДАРЛАМАЛАР ====================
+        const TOOLKIT_ITEMS = [
+            {
+                id: "t1",
+                category: "Тренинг",
+                title: "«Мен және менің сезімдерім» эмоционалды интеллект тренингі",
+                age: "5–7 сыныптар • 45–50 минут",
+                desc: "Оқушылардың өз эмоцияларын тануына, ашу-ызаны қауіпсіз жолмен шығаруына және сыныпта эмпатияны дамытуға арналған 5 кезеңдік толық тренинг.",
+                content: `ТАҚЫРЫБЫ: «Мен және менің сезімдерім» (Эмоционалды интеллектіні дамыту тренингі)
+САНАТЫ: 5–7 сынып оқушылары (12–15 адамдық топ)
+ҰЗАҚТЫҒЫ: 45–50 минут
+ҚАЖЕТТІ ҚҰРАЛДАР: А4 ақ парақтар, түрлі-түсті қарындаштар/фломастерлер, эмоция карточкалары, жұмсақ доп, стикерлер.
+
+МАҚСАТЫ: Оқушыларды өз эмоцияларын дұрыс тануға, атауға және айналасындағы адамдарға зиян келтірмей экологиялық таза жолмен білдіруге үйрету.
+МІНДЕТТЕРІ:
+1. Негізгі эмоциялар (қуаныш, мұң, ашу, қорқыныш, таңданыс) туралы түсінік қалыптастыру;
+2. Ашу мен ренішті басудың практикалық техникаларын меңгерту;
+3. Сынып ұжымында өзара түсіністік пен эмпатияны нығайту.
+
+--- ТРЕНИНГ БАРЫСЫ ---
+
+1-КЕЗЕҢ. СӘЛЕМДЕСУ ЖӘНЕ ТОП ЕРЕЖЕЛЕРІ (7 минут)
+Жаттығу: «Көңіл күй кемпірқосағы»
+Жүргізуші сөзі: «Сәлеметсіңдер ме, балалар! Бүгін біз ерекше әлемге — сезімдер мен эмоциялар әлеміне саяхат жасаймыз. Алдымен шеңбер бойымен допты бір-бірімізге ұсынып, есімімізді айтайық және бүгінгі көңіл күйімізді бір түспен сипаттайық (мысалы: Мен Аружанмын, бүгінгі көңіл күйім ашық сары түсті, себебі күн шуақты)».
+Топ ережелерін бекіту: 1) Бір-бірін бөлмей тыңдау; 2) Сын айтпау, мазақ етпеу; 3) «Осында және қазір» белсенді болу; 4) Құпиялылық.
+
+2-КЕЗЕҢ. МИҒА ШАБУЫЛ ЖӘНЕ АҚПАРАТТЫҚ БЛОК (8 минут)
+Талқылау сұрақтары:
+- «Жаман» эмоция бола ма? Ашулану немесе қорқу ұят па?
+Психолог түйіні: «Барлық эмоция қажет. Қорқыныш бізді қауіптен сақтайды, ашу шекарамыз бұзылғанын хабарлайды. Ең бастысы — эмоцияны сезіну емес, оны қалай білдіретініміз».
+
+3-КЕЗЕҢ. НЕГІЗГІ ЖАТТЫҒУ: «ЭМОЦИЯЛАР МҮСІНІ» (10 минут)
+Барысы: Топ 3 шағын топқа бөлінеді. Әр топқа жасырын карточка беріледі («Қатты қуаныш», «Күтпеген таңданыс», «Уайым мен қобалжу»). Топ мүшелері сөзсіз, тек мимика мен дене қимылы арқылы осы эмоцияны көрсетеді, қалғандары табады.
+Талқылау: «Біз басқа адамның көңіл күйін сөзсіз қалай байқай аламыз? Сыныптасыңның көңілсіз екенін көрсең не істеуге болады?»
+
+4-КЕЗЕҢ. АРТ-ТЕРАПИЯ: «АШУДЫ ҚАҒАЗҒА ТҮСІРУ ЖӘНЕ БОСАТУ» (15 минут)
+Барысы: Әр оқушыға бос парақ беріледі.
+Жүргізуші сөзі: «Соңғы кезде сені ренжіткен немесе ашуландырған жағдайды есіңе түсір. Сол ашуды қарындашпен параққа шимайлап, қалағаныңша бояп түсір. Енді осы параққа қарап, барлық жағымсыз энергия қағазда қалғанын сезін. Қағазды ұсақтап жыртып, қоқыс жәшігіне таста да, терең тыныс ал!».
+Қосымша техника: «Мен-хабарлама» жаттығуы («Сен менің қаламымды алдың!» орнына «Менің затымды сұраусыз алғанда, мен ренжимін»).
+
+5-КЕЗЕҢ. РЕФЛЕКСИЯ ЖӘНЕ ҚОРЫТЫНДЫ: «ЖЫЛЫ АЛАҚАН» (10 минут)
+Барысы: Оқушылар қағазға өз алақанының ізін сызады. Ортасына есімін жазып, сағат тілімен бір-біріне береді. Әр сыныптасы саусақтардың ішіне сол оқушының жақсы қасиетін немесе жылы тілегін жазады.
+Қорытынды шеңбер: «Бүгінгі тренингтен өзіңе қандай пайдалы тәсіл алдың?»`
+            },
+            {
+                id: "t2",
+                category: "Тренинг",
+                title: "«Буллингсіз қауіпсіз мектеп» профилактикалық тренингі",
+                age: "7–10 сыныптар • 50 минут",
+                desc: "Сыныптағы әлімжеттік пен кибербуллингтің алдын алу, бақылаушылардың жауапкершілігін ояту және өзара қолдау мәдениетін қалыптастыру.",
+                content: `ТАҚЫРЫБЫ: «Буллингсіз қауіпсіз мектеп»
+САНАТЫ: 7–10 сынып оқушылары
+ҰЗАҚТЫҒЫ: 50 минут
+ҚАЖЕТТІ ҚҰРАЛДАР: Екі түрлі-түсті алма (біреуі сырты бүтін, бірақ іші ұрылған), кейс-карточкалар, ватман, маркерлер.
+
+МАҚСАТЫ: Жасөспірімдердің буллинг пен кибербуллингтің психологиялық зардаптарын терең түсінуіне ықпал ету және сыныпта қолдаушы, қауіпсіз орта құру.
+
+--- ТРЕНИНГ БАРЫСЫ ---
+
+1-КЕЗЕҢ. КІРІСПЕ ЭКСПЕРИМЕНТ: «ЕКІ АЛМА» (10 минут)
+Барысы: Психолог оқушыларға сырты бірдей әдемі екі алманы көрсетеді. Бір алманы оқушыларға беріп, оған жақсы сөздер айтқызады. Екінші алманы еденге құлатып, оған ренжітетін сөздер айтқызады (сыртында ешқандай із көрінбейді). Содан кейін екі алманы пышақпен ортасынан бөледі: біріншісі таза, екіншісінің іші қарайып езілген.
+Психолог сөзі: «Адамның жаны да дәл осындай. Сырттай күліп жүрген сыныптасымыздың ішінде ауыр сөздерден қалған жара болуы мүмкін».
+
+2-КЕЗЕҢ. ТОПТЫҚ ЖҰМЫС: «РӨЛДЕР ЖӘНЕ ШЕШІМДЕР» (15 минут)
+Барысы: Сынып 3 топқа бөлініп, нақты мектеп өмірінен алынған кейстерді талдайды:
+- 1-кейс: Сынып чатында бір оқушының сәтсіз фотосын таратып мазақтау (Кибербуллинг).
+- 2-кейс: Жаңадан келген оқушыны топтық жұмысқа қоспай шеттету.
+- 3-кейс: Үзілісте кіші сынып оқушысына қысым көрсету.
+Тапсырма: «Осы жағдайда жәбірленушіге қалай көмектесуге болады? Бақылаушылар не істей алады?»
+
+3-КЕЗЕҢ. ЖАТТЫҒУ: «ҚАУІПСІЗ СЫНЫП МАНИФЕСТІ» (15 минут)
+Барысы: Оқушылар ватманға өз сыныбының 5 алтын ережесін жазып, қол қояды (мысалы: «Біздің сыныпта ешкім жалғыз қалмайды», «Қателік үшін мазақтамаймыз, көмектесеміз»).
+
+4-КЕЗЕҢ. РЕФЛЕКСИЯ: «СЕНІМ ШЕҢБЕРІ» (10 минут)
+Барысы: Оқушылар қиын жағдайда кімге жүгіне алатынын қайталайды (ата-ана, сынып жетекшісі, педагог-психолог, 111 сенім телефоны).`
+            },
+            {
+                id: "t3",
+                category: "Тренинг",
+                title: "«Стресске төзімділік және ішкі ресурс» (ҰБТ/Емтихан алдында)",
+                age: "9–11 сыныптар • 55 минут",
+                desc: "Түлектердің емтихан алдындағы үрейін төмендету, уақытты тиімді басқару және ішкі тірек көздерін белсендіру бағдарламасы.",
+                content: `ТАҚЫРЫБЫ: «Стресске төзімділік және ішкі ресурс»
+САНАТЫ: 9–11 сынып түлектері
+ҰЗАҚТЫҒЫ: 55 минут
+ҚАЖЕТТІ ҚҰРАЛДАР: А4 парақтар, қаламдар, конверттер, тыныш релакс әуені.
+
+МАҚСАТЫ: Емтихан мен ҰБТ алдындағы эмоционалды кернеуді азайту, өзін-өзі реттеу дағдыларын және болашаққа сенімділікті қалыптастыру.
+
+--- ТРЕНИНГ БАРЫСЫ ---
+
+1-КЕЗЕҢ. СӘЛЕМДЕСУ: «МЕНІҢ СУПЕРКҮШІМ» (8 минут)
+Оқушылар өз есімін айтып, оқу барысында көмектесетін бір күшті қасиетін атайды (мысалы: табандылық, есте сақтау, сабырлылық).
+
+2-КЕЗЕҢ. ПРАКТИКУМ: «ДЕҢЕДЕГІ ҚЫСЫМДЫ БОСАТУ» (12 минут)
+- «4-7-8» тыныс алу циклін 3 рет бірге орындау.
+- Джекобсон прогрессивті бұлшықет релаксациясы: жұдырықты 5 секунд қатты қысып, күрт босаңсыту; иықты жоғары көтеріп босату.
+
+3-КЕЗЕҢ. ЖАТТЫҒУ: «УАҚЫТ ЖӘНЕ ЭНЕРГИЯ МАТРИЦАСЫ» (15 минут)
+Оқушылар дайындық жоспарын 4 бөлікке бөледі:
+1) Маңызды және шұғыл (қиын тақырыптарды талдау);
+2) Маңызды, бірақ шұғыл емес (жүйелі қайталау, ұйқы режимі);
+3) Уақыт ұрлаушылар (телефондағы шексіз лента, уайымға салыну).
+
+4-КЕЗЕҢ. РЕСУРСТЫҚ ХАТ: «БОЛАШАҚТАҒЫ ӨЗІМЕ ХАТ» (12 минут)
+Әр оқушы өзіне емтихан күні таңертең оқитын қолдау хатын жазып, конвертке салады.
+
+5-КЕЗЕҢ. ҚОРЫТЫНДЫ: «ТІЛЕК ШАМЫ» (8 минут)
+Бір-біріне сәттілік тілеп, сабақты аяқтау.`
+            },
+            {
+                id: "t4",
+                category: "Ойын",
+                title: "«Достық өрмегі» ұжымды біріктіру ойыны",
+                age: "1–6 сыныптар • 25 минут",
+                desc: "Сыныптағы оқшаулануды жоюға және оқушылар арасындағы жылы қарым-қатынасты нығайтуға арналған коррекциялық ойын.",
+                content: `ҚАЖЕТТІ ҚҰРАЛДАР: Түрлі-түсті тоқыма жіп орамы.
+
+БАРЫСЫ:
+1. Оқушылар шеңбер құрып отырады.
+2. Психолог жіптің ұшын саусағына орап, қарсы отырған оқушыға оның жақсы қасиетін немесе алғысын айтып лақтырады.
+3. Ол оқушы жіпті ұстап, келесі сыныптасына жылы сөз айтып жалғастырады. Барлық оқушы қамтылуы тиіс.
+4. Соңында бүкіл сыныпты біріктіретін әдемі өрмек пайда болады.
+
+ТАЛҚЫЛАУ СҰРАҚТАРЫ:
+- «Өрмек берік болуы үшін не қажет?» (Әрқайсымыз жіпті ұстап тұруымыз керек).
+- «Егер біреу жіпті жіберіп қойса не болады?»
+- «Сыныптағы достық та осы өрмек сияқты әрқайсымыздың мейірімімізге байланысты».`
+            },
+            {
+                id: "t5",
+                category: "Сауалнама",
+                title: "Сыныптағы психологиялық ахуалды анықтау экспресс-сауалнамасы",
+                age: "7–11 сыныптар • 15 минут",
+                desc: "Буллинг тәуекелдерін ерте анықтауға және сынып ішіндегі сенім деңгейін өлшеуге арналған анонимді скрининг.",
+                content: `НҰСҚАУЛЫҚ: Сауалнама анонимді түрде жүргізіледі. Өзіңізге сәйкес жауапты белгілеңіз.
+
+1. Сыныпта өзіңді қаншалықты қауіпсіз және жайлы сезінесің?
+   [ ] Өте жайлы   [ ] Орташа   [ ] Жайсыз
+
+2. Соңғы айда сыныпта біреуді мазақтау, шеттету немесе қысым көрсету жағдайларын байқадың ба?
+   [ ] Жоқ   [ ] Кейде   [ ] Жиі
+
+3. Егер қиындық туындаса, мектепте кімге сеніп айта аласың?
+   [ ] Сынып жетекшісіне   [ ] Педагог-психологқа   [ ] Досыма   [ ] Ешкімге
+
+4. Сынып ұжымындағы қарым-қатынасты жақсарту үшін не ұсынар едің? (Ашық жауап)
+___________________________________________________________`
+            },
+            {
+                id: "t6",
+                category: "Жадынама",
+                title: "Ата-аналар жиналысына арналған жадынама: «Бала жүрегіне жол»",
+                age: "Ата-аналарға • 1 бет (PDF)",
+                desc: "Ата-аналар жиналысында таратуға дайын қысқа әрі әсерлі психологиялық кеңестер парағы.",
+                content: `ҚҰРМЕТТІ АТА-АНА!
+Балаңызға күн сайын айтуға болатын 7 сиқырлы қолдау сөзі:
+
+1. «Мен сені жақсы көремін!»
+2. «Мен саған сенемін!»
+3. «Сенің қолыңнан келеді!»
+4. «Қателессең де, мен әрқашан сенің жаныңдамын!»
+5. «Сенің пікірің мен сезімің мен үшін маңызды!»
+6. «Бүгін сені не қуантты? Не нәрсе қиындау болды?»
+7. «Маған көмектескенің үшін рақмет!»
+
+ЕСІҢІЗДЕ БОЛСЫН:
+Балаға ең қымбат сыйлық — қымбат гаджет емес, сіздің телефонсыз бөлген 15 минуттық жылы назарыңыз бен тыңдай білуіңіз.`
+            }
+        ];
+
+        // ==================== 5. ПСИХОДИАГНОСТИКА, ГИДТЕР ЖӘНЕ ОЙЫНДАР ====================
+        const DIAGNOSTIC_TESTS = [
+            {
+                id: "self_esteem",
+                title: "Өзін-өзі бағалау деңгейі",
+                badge: "Розенберг шкаласы негізінде",
+                desc: "Өзіңізге деген көзқарасыңыз бен ішкі сенімділік деңгейіңізді бағдарлауға арналған тест.",
+                scale: [
+                    { label: "Толық келісемін", score: 4 },
+                    { label: "Келісемін", score: 3 },
+                    { label: "Келіспеймін", score: 2 },
+                    { label: "Мүлде келіспеймін", score: 1 }
+                ],
+                questions: [
+                    "Мен өзімді басқалардан кем емес, құнды тұлға ретінде сезінемін.",
+                    "Менің бойымда жақсы қасиеттер мен қабілеттер жеткілікті деп ойлаймын.",
+                    "Көптеген істерді құрдастарым сияқты жақсы орындай аламын.",
+                    "Мен өзіме-өзім жалпы алғанда ризамын.",
+                    "Қиындық туындағанда өз күшіме сенім арта аламын.",
+                    "Мен өз пікірімді ашық және құрметпен білдіруге құқылымын."
+                ],
+                evaluate: (total) => {
+                    if (total >= 20) return { level: "Жоғары және тұрақты өзін-өзі бағалау", color: "text-emerald-700", advice: "Сіз өзіңізді жақсы бағалайсыз және ішкі тірегіңіз мықты. Осы қалпыңызды сақтап, жаңа мақсаттарға батыл қадам басыңыз." };
+                    if (total >= 14) return { level: "Орташа (теңгерімді) өзін-өзі бағалау", color: "text-amber-700", advice: "Сізде өзіңізге деген сенімділік бар. Күнделікті кішкентай жетістіктеріңізді жазып отыру ішкі сеніміңізді одан әрі нығайтады." };
+                    return { level: "Төмендеу өзін-өзі бағалау (қолдау қажет)", color: "text-rose-700", advice: "Өзіңізді басқалармен салыстыруды азайтып, күшті жақтарыңызға назар аударыңыз. Мектеп психологымен немесе «Жансерік» AI-мен сөйлесу пайдалы болады." };
+                }
+            },
+            {
+                id: "anxiety",
+                title: "Оқу стрессі мен мазасыздық деңгейі",
+                badge: "Спилбергер / Филлипс бейімделуі",
+                desc: "Оқу жүктемесі мен емтихандар кезіндегі эмоционалды кернеу деңгейін анықтау.",
+                scale: [
+                    { label: "Ешқашан", score: 1 },
+                    { label: "Кейде", score: 2 },
+                    { label: "Жиі", score: 3 },
+                    { label: "Үнемі", score: 4 }
+                ],
+                questions: [
+                    "Сабақта тақтаға шығар алдында немесе жауап берерде қатты қобалжимын.",
+                    "Бақылау жұмысы мен емтихандар туралы ойлағанда ұйқым бұзылады.",
+                    "Қателесіп қаламын ба деп уайымдап, өз ойымды айтуға қиналамын.",
+                    "Күн соңында еш себепсіз шаршау мен ширығу сезінемін.",
+                    "Мұғалімдердің немесе ата-анамның бағасына бола қатты уайымдаймын.",
+                    "Ойымды бір жерге жинақтау маған қиынға соғады."
+                ],
+                evaluate: (total) => {
+                    if (total <= 11) return { level: "Төмен мазасыздық (жайлы күй)", color: "text-emerald-700", advice: "Сіз оқу жүктемесіне жақсы бейімделгенсіз, эмоционалды күйіңіз тұрақты." };
+                    if (total <= 17) return { level: "Орташа мазасыздық деңгейі", color: "text-amber-700", advice: "Маңызды сәттерде қобалжу қалыпты құбылыс. Медитация бөліміндегі «4-7-8» тыныс алу жаттығуын күнде 3 минут орындап көріңіз." };
+                    return { level: "Жоғары мазасыздық белгілері", color: "text-rose-700", advice: "Соңғы уақытта эмоционалды шаршау мен уайым басым болып тұр. Демалыс режимін реттеп, ата-анаңызбен немесе педагог-психологпен сөйлесуді ұсынамыз." };
+                }
+            },
+            {
+                id: "temperament",
+                title: "Темперамент типін бағдарлау",
+                badge: "Г. Айзенк бейімделуі",
+                desc: "Жүйке жүйеңіздің ерекшелігі мен қарым-қатынас стилін анықтауға арналған тест.",
+                scale: [
+                    { label: "Иә, дәл солай", score: 3 },
+                    { label: "Жартылай", score: 2 },
+                    { label: "Жоқ", score: 1 }
+                ],
+                questions: [
+                    "Мен тез тіл табысамын, көпшілік ортада өзімді еркін сезінемін.",
+                    "Жаңа істерді белсенді бастаймын және көңіл күйім жиі көтеріңкі жүреді.",
+                    "Кейде эмоцияларым тез тұтанып, асығыс шешім қабылдаймын.",
+                    "Кез келген істі асықпай, тиянақты және жоспармен орындағанды ұнатамын.",
+                    "Айналамдағы адамдардың көңіл күйі мен ұсақ бөлшектерді терең сезінемін.",
+                    "Тыныш ортада жалғыз қалып, ойлану маған күш береді."
+                ],
+                evaluate: (total) => {
+                    if (total >= 15) return { level: "Сангвиник / Холерик бағыты (Белсенді, ашық тип)", color: "text-emerald-700", advice: "Сіз энергиясы мол, тез бейімделетін, коммуникативті тұлғасыз." };
+                    if (total >= 11) return { level: "Теңгерімді (Амбиверт) тип", color: "text-amber-700", advice: "Сізде белсенділік те, терең ойлану қабілеті де үйлесімді дамыған." };
+                    return { level: "Флегматик / Меланхолик бағыты (Терең, сезімтал тип)", color: "text-indigo-700", advice: "Сіз байқампаз, адал, терең ойлайтын және шығармашылыққа бейім тұлғасыз." };
+                }
+            },
+            {
+                id: "motivation",
+                title: "Оқу мотивациясының деңгейі",
+                badge: "Н. Лусканова бейімделуі",
+                desc: "Білім алуға деген қызығушылық пен танымдық белсенділікті бағалау.",
+                scale: [
+                    { label: "Әрдайым", score: 3 },
+                    { label: "Кейде", score: 2 },
+                    { label: "Сирек", score: 1 }
+                ],
+                questions: [
+                    "Маған жаңа тақырыптарды үйрену және күрделі тапсырмаларды шешу қызықты.",
+                    "Мектепке тек баға үшін емес, жаңа білім алу үшін барамын.",
+                    "Өзіме қызықты пәндер бойынша қосымша ақпарат іздеймін.",
+                    "Болашақ мамандығым үшін қазіргі оқуым маңызды екенін түсінемін.",
+                    "Сабақта түсінбеген жерімді мұғалімнен сұрауға тырысамын."
+                ],
+                evaluate: (total) => {
+                    if (total >= 13) return { level: "Жоғары танымдық мотивация", color: "text-emerald-700", advice: "Сізде ішкі қызығушылық пен мақсаткерлік өте жақсы дамыған!" };
+                    if (total >= 9) return { level: "Орташа оқу мотивациясы", color: "text-amber-700", advice: "Қызығушылықты арттыру үшін оқу тақырыптарын болашақ мамандығыңызбен байланыстырып көріңіз." };
+                    return { level: "Мотивацияны жандандыру қажет", color: "text-rose-700", advice: "Өзіңізге ұнайтын 1-2 пәнді таңдап, кішкентай мақсаттар қоюдан бастаңыз." };
+                }
+            },
+            {
+                id: "adaptation",
+                title: "Мектепке бейімделу және эмоциялық жағдай",
+                badge: "Әлеуметтік-психологиялық бейімделу",
+                desc: "Сынып ұжымындағы өзіңізді сезіну деңгейі мен психологиялық жайлылық.",
+                scale: [
+                    { label: "Толық келісемін", score: 3 },
+                    { label: "Жартылай", score: 2 },
+                    { label: "Келіспеймін", score: 1 }
+                ],
+                questions: [
+                    "Сыныптастарыммен қарым-қатынасым жақсы, өзімді ұжымның мүшесі сезінемін.",
+                    "Мектепте өзімді қауіпсіз және жайлы сезінемін.",
+                    "Қиындық туындаса, мұғалімдерден немесе достарымнан көмек сұрай аламын.",
+                    "Мектептегі іс-шаралар мен топтық жұмыстарға қатысу маған ұнайды.",
+                    "Жалпы көңіл күйім соңғы аптада тұрақты және жақсы."
+                ],
+                evaluate: (total) => {
+                    if (total >= 13) return { level: "Жоғары бейімделу (Жайлы орта)", color: "text-emerald-700", advice: "Сіз мектеп ортасына толық бейімделгенсіз, әлеуметтік байланыстарыңыз мықты." };
+                    if (total >= 9) return { level: "Бейімделу үдерісі жүруде", color: "text-amber-700", advice: "Ортақ қызығушылығы бар үйірмелер мен сынып іс-шараларына белсендірек қатысыңыз." };
+                    return { level: "Қосымша психологиялық қолдау ұсынылады", color: "text-rose-700", advice: "Педагог-психологпен жеке кездесу немесе анонимді сұрақ қою арқылы қолдау ала аласыз." };
+                }
+            }
+        ];
+
+        const PARENTS_GUIDES = [
+            { tag: "Бастауыш сынып (6-10 жас)", title: "Мектепке алғашқы қадам және оқуға қызығушылық", summary: "Бастауыш сынып оқушысын баға үшін емес, еңбегі мен талпынысы үшін мақтау тәсілдері.", fullText: "6-10 жаста бала үшін ата-ананың сөзі — ең басты бағдар. Үй тапсырмасын орындағанда қасында отырып ашуланудың орнына, балаға өзі орындауға мүмкіндік беріңіз. «Сен неге 4 алдың?» деген сұрақтың орнына «Бүгін сабақта не қызық болды? Қай жері қиындау тиді?» деп сұраңыз." },
+            { tag: "Жасөспірім кезең (11-15 жас)", title: "Жасөспіріммен сенімді диалог орнату", summary: "Тұйықталу мен қарсылық кезеңінде баламен байланысты үзбеу жолдары.", fullText: "Жасөспірім шақта мидағы гормоналды және эмоционалды өзгерістер қарқынды жүреді. Балаға ақыл айтпас бұрын, оның сезімін мойындаңыз: «Сенің ренжіп тұрғаныңды түсінемін». Жеке кеңістігін құрметтеңіз, бөлмесіне есік қағып кіріңіз. Күніне кемінде 15 минут телефонсыз, тек баланы тыңдауға арналған «жылы уақыт» бөліңіз." },
+            { tag: "Цифрлық гигиена", title: "Телефон мен гаджет тәуелділігінің алдын алу", summary: "Тыйым салу мен ұрысусыз салауатты цифрлық ережелер орнату.", fullText: "Гаджетті күрт тартып алу агрессия тудырады. Оның орнына отбасылық ортақ келісім жасаңыз: мысалы, ұйықтар алдында 1 сағат бұрын және дастархан басында бүкіл отбасы телефонды қояды. Баланың экрандағы уақытын қысқарту үшін оған шынайы өмірдегі балама ұсыныңыз." },
+            { tag: "Қауіпсіздік", title: "Бала буллингке тап болса: Ата-ананың 5 қадамы", summary: "Балаңыздың сыныпта қысым көріп жүргенін байқасаңыз не істеу керек?", fullText: "1) Сабыр сақтаңыз және баланы кінәламаңыз. 2) Оны мұқият тыңдап, барлық фактілерді жазып алыңыз. 3) Балаға «Мен сенің жағыңдамын, біз мұны бірге шешеміз» деп сенім беріңіз. 4) Сынып жетекшісімен және мектеп психологымен ресми кездесіп, мәселені талқылаңыз. 5) Қажет болса, 111 сенім желісінен кәсіби кеңес алыңыз." },
+            { tag: "Эмоциялар", title: "Баланың қорқынышы мен мазасыздығын жеңу", summary: "Қараңғыдан, қателесуден немесе емтиханнан қорқатын балаға көмек.", fullText: "Баланың қорқынышын ешқашан мазақ етпеңіз. Қорқынышты қағазға сурет етіп салғызып, оны бірге талқылаңыз. Балаға ата-анасының махаббаты оның бағасына немесе жетістігіне тәуелді емес екенін жиі айтыңыз." },
+            { tag: "Жоғары сынып (16-18 жас)", title: "Мамандық таңдау және ҰБТ алдындағы қолдау", summary: "Түлекке қысым жасамай, болашақ бағытын таңдауға көмектесу.", fullText: "ҰБТ — өмірдің соңы емес, тек бір кезеңі ғана. Балаға өз армандарыңызды таңбай, оның бейімділігі мен қызығушылығына құлақ асыңыз." }
+        ];
+
+        const TEACHERS_GUIDES = [
+            { tag: "Сынып ахуалы", title: "Сыныпта психологиялық қауіпсіз орта құру", summary: "Оқушылар қателесуден қорықпайтын және бір-бірін құрметтейтін орта қалыптастыру.", fullText: "Сабақтың алғашқы 2 минутын «Көңіл күй термометрі» немесе жылы амандасумен бастаңыз. Оқушыларды көпшілік алдында ұялтпай, ескертуді жеке айтыңыз." },
+            { tag: "Қиын мінез-құлық", title: "Гиперактивті және мінез-құлқы қиын оқушымен жұмыс", summary: "Агрессия мен назар аударту әрекеттерінің артындағы себепті түсіну.", fullText: "Қиын мінез-құлық — көбіне баланың көмек сұрау сигналы. Ондай оқушыға сыныпта маңызды тапсырма беріңіз, қысқа әрі нақты нұсқаулар қолданыңыз." },
+            { tag: "Инклюзивті білім", title: "Ерекше білім беру қажеттілігі бар оқушыларды қолдау", summary: "Әр баланың қарқынына бейімделу және сыныпта эмпатияны дамыту.", fullText: "Тапсырмаларды саралап беріңіз, көрнекіліктер мен қысқа қадамдық алгоритмдерді қолданыңыз." },
+            { tag: "Конфликтология", title: "Оқушылар арасындағы жанжалды шешу алгоритмі", summary: "Педагогтің медиатор ретіндегі бейтарап және әділ ұстанымы.", fullText: "1) Эмоцияны бәсеңдету. 2) Әр тарапты бөлмей тыңдау. 3) Фактіні анықтау. 4) Шешімді оқушылардың өзінен сұрау. 5) Келісімді бекіту." },
+            { tag: "Педагог ресурсы", title: "Мұғалімнің кәсіби күйзелісінің (Burnout) алдын алу", summary: "Эмоционалды сарқылу белгілері және өзін-өзі қалпына келтіру техникалары.", fullText: "Жұмыс пен жеке өмір арасындағы шекараны сақтаңыз: кешкі уақытта жұмыс чаттарына жауап беруді шектеңіз." }
+        ];
+
+        const EMOTION_SCENARIOS = [
+            { text: "Айдос тақта алдында өлең оқып тұрып сөзін ұмытып қалды. Оның беті қызарып, жерге қарап тұрып қалды. Айдос қандай күйде?", options: ["Ұялу және қобалжу", "Қуаныш", "Мақтаныш", "Зерігу"], correct: 0, tip: "Мұндай сәтте сыныптастарының қолдауы мен жылы күлкісі оған үлкен көмек болады." },
+            { text: "Мәдина жаңа мектепке ауысып келді. Үзілісте бәрі өз достарымен сөйлесіп тұр, ал ол терезенің жанында жалғыз тұр. Ол не сезінуі мүмкін?", options: ["Ашу-ыза", "Жалғыздық және мазасыздық", "Таңданыс", "Жеңіс қуанышы"], correct: 1, tip: "Жаңа оқушыға бірінші болып сәлем беріп, танысу — нағыз эмпатия белгісі!" },
+            { text: "Ерлан апта бойы дайындалған жобасын сәтті қорғап шықты. Мұғалім оны мақтады. Ерлан қандай эмоция сезінеді?", options: ["Мақтаныш және шабыт", "Қорқыныш", "Реніш", "Күмән"], correct: 0, tip: "Өз еңбегіңнің жемісін көру өзін-өзі бағалауды нығайтады." }
+        ];
+
+        const PUZZLE_SENTENCES = [
+            ["Мен", "өз", "күшіме", "сенемін", "және", "қиындықты", "жеңе", "аламын"],
+            ["Әрбір", "қателік", "маған", "жаңа", "тәжірибе", "мен", "даналық", "әкеледі"],
+            ["Менің", "сезімдерім", "маңызды", "және", "мен", "қолдауға", "лайықтымын"]
+        ];
+
+        // ==================== 6. ЖЕРГІЛІКТІ САҚТАУ ЖӘНЕ ХАБАРЛАМА ====================
+        function getStorage(key, fallback) {
+            try {
+                const raw = localStorage.getItem('jj_' + key);
+                return raw ? JSON.parse(raw) : fallback;
+            } catch (e) { return fallback; }
+        }
+        function setStorage(key, value) {
+            try { localStorage.setItem('jj_' + key, JSON.stringify(value)); } catch (e) {}
+        }
+        function initDefaultData() {
+            if (!localStorage.getItem('jj_initialized')) {
+                setStorage('moods', [
+                    { mood: 'Қуанышты', emoji: '😊', note: 'Бүгін сыныпта топтық жобаны сәтті қорғадық!', date: 'Бүгін, 14:20' }
+                ]);
+                setStorage('anon_questions', [
+                    { code: 'JJ-1024', role: 'Оқушы', text: 'Емтихан кезінде қолым дірілдеп, білгенімді ұмытып қаламын. Не істеуге болады?', answer: 'Сәлем! Емтихан басталғанда 3 рет баяу тыныс алып, ең оңай сұрақтан баста. Қаласаң, психолог кабинетіне келіп релаксация техникаларын бірге жаттығайық.', date: '01.12.2026' }
+                ]);
+                setStorage('diag_results', [
+                    { student: '9 «Б» оқушысы', testTitle: 'Оқу стрессі мен мазасыздық деңгейі', level: 'Орташа мазасыздық деңгейі', score: '14/24', date: '01.12.2026' }
+                ]);
+                setStorage('initialized', true);
+            }
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const bg = type === 'error' ? 'bg-rose-700 text-white' : 'bg-sage-600 text-white';
+            toast.className = `${bg} pointer-events-auto px-4 py-3 rounded-2xl shadow-lg text-xs sm:text-sm font-semibold flex items-center justify-between gap-3`;
+            toast.innerHTML = `<span>${message}</span><button onclick="this.parentElement.remove()" class="opacity-80 hover:opacity-100">✕</button>`;
+            container.appendChild(toast);
+            setTimeout(() => { if (toast.parentElement) toast.remove(); }, 4000);
+        }
+
+        function copyTextToClipboard(text, successMsg = 'Мәтін көшірілді!') {
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast(successMsg);
+        }
+
+        // ==================== 7. ИНКЛЮЗИЯ ФУНКЦИЯЛАРЫ ====================
+        function setFontScale(scale) {
+            document.documentElement.style.setProperty('--font-scale', scale);
+            showToast(`Қаріп өлшемі өзгертілді (${Math.round(scale * 100)}%)`);
+        }
+        function toggleSpacing() {
+            document.body.classList.toggle('wide-spacing');
+            showToast(document.body.classList.contains('wide-spacing') ? 'Кеңейтілген мәтін аралығы қосылды' : 'Қалыпты мәтін аралығы');
+        }
+        function toggleHighContrast() {
+            document.documentElement.classList.toggle('high-contrast');
+            showToast(document.documentElement.classList.contains('high-contrast') ? 'Жоғары контраст қосылды' : 'Жоғары контраст өшірілді');
+        }
+        function toggleDarkMode() {
+            document.documentElement.classList.toggle('dark');
+            const isDark = document.documentElement.classList.contains('dark');
+            document.getElementById('dark-label').textContent = isDark ? 'Жарық режим' : 'Түнгі режим';
+            showToast(isDark ? 'Қараңғы режим қосылды' : 'Жарық режим қосылды');
+        }
+
+        let isSpeaking = false;
+        function speakText(text) {
+            if (!('speechSynthesis' in window)) {
+                showToast('Браузер дауыстап оқуды қолдамайды.', 'error');
+                return;
+            }
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            const voices = window.speechSynthesis.getVoices();
+            const kkVoice = voices.find(v => v.lang.includes('kk')) || voices.find(v => v.lang.includes('ru')) || voices[0];
+            if (kkVoice) utterance.voice = kkVoice;
+            utterance.lang = kkVoice ? kkVoice.lang : 'kk-KZ';
+            utterance.rate = 0.95;
+            utterance.onstart = () => { isSpeaking = true; document.getElementById('tts-label').textContent = 'Тоқтату'; };
+            utterance.onend = () => { isSpeaking = false; document.getElementById('tts-label').textContent = 'Дауыстап оқу'; };
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function toggleSpeakPage() {
+            if (isSpeaking) {
+                window.speechSynthesis.cancel();
+                isSpeaking = false;
+                document.getElementById('tts-label').textContent = 'Дауыстап оқу';
+                return;
+            }
+            const selected = window.getSelection().toString().trim();
+            if (selected) { speakText(selected); return; }
+            const activeSection = document.querySelector('.page-section:not(.hidden)');
+            speakText(activeSection ? activeSection.innerText.slice(0, 1200) : document.body.innerText.slice(0, 1200));
+        }
+
+        function startSpeechRecognition(onResultCallback, onStatusCallback) {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SpeechRecognition) {
+                showToast('Браузер дауысты тануды қолдамайды. Chrome/Edge қолданыңыз.', 'error');
+                return null;
+            }
+            const recognition = new SpeechRecognition();
+            recognition.lang = 'kk-KZ';
+            recognition.interimResults = false;
+            recognition.onstart = () => {
+                if (onStatusCallback) onStatusCallback('Тыңдап тұрмын... Қазақша сөйлеңіз 🎙️');
+                showToast('Микрофон қосылды, сөйлеңіз...');
+            };
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                if (onResultCallback) onResultCallback(transcript);
+                if (onStatusCallback) onStatusCallback('Мәтін сәтті жазылды ✓');
+            };
+            recognition.onerror = (event) => {
+                if (onStatusCallback) onStatusCallback('Қате: микрофонға рұқсат берілмеді.');
+                showToast('Микрофон қатесі: ' + event.error, 'error');
+            };
+            recognition.start();
+            return recognition;
+        }
+
+        function dictateIntoField(fieldId) {
+            startSpeechRecognition((text) => {
+                const el = document.getElementById(fieldId);
+                if (el) { el.value = (el.value ? el.value + ' ' : '') + text; el.focus(); }
+            });
+        }
+        function startVoiceSearch() {
+            startSpeechRecognition((text) => {
+                const input = document.getElementById('global-search-input');
+                input.value = text;
+                handleGlobalSearch(text);
+            });
+        }
+        function openVoiceNoteModal() { document.getElementById('voice-modal').classList.remove('hidden'); }
+        function closeVoiceNoteModal() { document.getElementById('voice-modal').classList.add('hidden'); }
+        function startModalDictation() {
+            startSpeechRecognition(
+                (text) => { const box = document.getElementById('voice-transcript-box'); box.value = (box.value ? box.value + ' ' : '') + text; },
+                (status) => { document.getElementById('voice-status-text').textContent = status; }
+            );
+        }
+        function sendVoiceToJanserik() {
+            const text = document.getElementById('voice-transcript-box').value.trim();
+            if (!text) return;
+            closeVoiceNoteModal();
+            openChatWithPrompt(text);
+        }
+
+        // ==================== 8. НАВИГАЦИЯ ЖӘНЕ ІЗДЕУ ====================
+        function navigateTo(pageId) {
+            document.querySelectorAll('.page-section').forEach(sec => sec.classList.add('hidden'));
+            const target = document.getElementById('page-' + pageId);
+            if (target) target.classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.dataset.nav === pageId) {
+                    btn.classList.add('bg-sage-600', 'text-white');
+                } else {
+                    btn.classList.remove('bg-sage-600', 'text-white');
+                }
+            });
+            document.getElementById('mobile-menu').classList.add('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (pageId === 'psychologist') renderPsychologistDashboard();
+        }
+        function toggleMobileMenu() { document.getElementById('mobile-menu').classList.toggle('hidden'); }
+
+        function handleGlobalSearch(query) {
+            const box = document.getElementById('global-search-results');
+            const q = query.trim().toLowerCase();
+            if (!q) { box.classList.add('hidden'); return; }
+
+            const results = [];
+            PREVENTION_LESSONS.forEach(l => {
+                if (l.title.toLowerCase().includes(q) || l.summary.toLowerCase().includes(q)) {
+                    results.push({ type: 'Бейнесабақ', title: l.title, action: () => { navigateTo('prevention'); selectPreventionLesson(l.id); } });
+                }
+            });
+            DIAGNOSTIC_TESTS.forEach(t => {
+                if (t.title.toLowerCase().includes(q) || t.desc.toLowerCase().includes(q)) {
+                    results.push({ type: 'Тест', title: t.title, action: () => { navigateTo('diagnostics'); startDiagnosticTest(t.id); } });
+                }
+            });
+            TOOLKIT_ITEMS.forEach(item => {
+                if (item.title.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q)) {
+                    results.push({ type: item.category, title: item.title, action: () => navigateTo('toolkit') });
+                }
+            });
+
+            box.innerHTML = results.length === 0
+                ? `<div class="p-4 text-xs text-slate-500">«${query}» бойынша нәтиже табылмады.</div>`
+                : '';
+            results.forEach(r => {
+                const btn = document.createElement('button');
+                btn.className = 'w-full p-3.5 text-left hover:bg-sage-50 dark:hover:bg-slate-700 flex items-center justify-between gap-2 transition';
+                btn.innerHTML = `<div><span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-sage-100 text-sage-800 mr-2">${r.type}</span><span class="text-sm font-semibold">${r.title}</span></div><span class="text-xs text-sage-600">→</span>`;
+                btn.onclick = () => { box.classList.add('hidden'); r.action(); };
+                box.appendChild(btn);
+            });
+            box.classList.remove('hidden');
+        }
+
+        function nextDailyQuote() {
+            currentQuoteIdx = (currentQuoteIdx + 1) % DAILY_QUOTES.length;
+            const q = DAILY_QUOTES[currentQuoteIdx];
+            document.getElementById('daily-quote-text').textContent = q.text;
+            document.getElementById('daily-quote-author').textContent = '— ' + q.author;
+        }
+        function copyDailyQuote() {
+            copyTextToClipboard(document.getElementById('daily-quote-text').textContent, 'Жылы сөз көшірілді!');
+        }
+
+        // Анонимді сұрақ
+        function submitAnonymousQuestion(e) {
+            e.preventDefault();
+            const role = document.getElementById('anon-role').value;
+            const text = document.getElementById('anon-text').value.trim();
+            if (!text) return;
+            const code = 'JJ-' + Math.floor(1000 + Math.random() * 9000);
+            const list = getStorage('anon_questions', []);
+            list.unshift({ code, role, text, answer: '', date: new Date().toLocaleDateString('kk-KZ') });
+            setStorage('anon_questions', list);
+            document.getElementById('anon-text').value = '';
+            showToast(`Сұрағыңыз құпия жіберілді! Кодыңыз: ${code}`);
+            const display = document.getElementById('anon-answer-display');
+            display.classList.remove('hidden');
+            display.innerHTML = `Сұрағыңыз тіркелді! Жауапты тексеру кодыңыз: <strong class="text-sage-700">${code}</strong>`;
+        }
+        function checkAnonymousAnswer() {
+            const code = document.getElementById('check-anon-code').value.trim().toUpperCase();
+            const display = document.getElementById('anon-answer-display');
+            if (!code) return;
+            const found = getStorage('anon_questions', []).find(item => item.code === code);
+            display.classList.remove('hidden');
+            if (!found) {
+                display.innerHTML = `<span class="text-rose-600">Бұл код бойынша сұрақ табылмады.</span>`;
+            } else if (!found.answer) {
+                display.innerHTML = `<strong>Сұрақ (${found.code}):</strong> «${found.text}»<br><span class="text-amber-600 font-semibold mt-1 block">Психолог жауабы күтілуде...</span>`;
+            } else {
+                display.innerHTML = `<strong>Сұрақ:</strong> «${found.text}»<br><div class="mt-1.5 p-2 rounded-lg bg-sage-50 dark:bg-slate-800"><strong>Психолог жауабы:</strong> ${found.answer}</div>`;
+            }
+        }
+
+        // ==================== 9. «ЖАНСЕРІК» AI ЧАТ-БОТ ====================
+        let currentChatRole = 'Оқушы';
+        let chatHistory = [];
+
+        function toggleJanserikChat() {
+            const win = document.getElementById('janserik-chat-window');
+            win.classList.toggle('hidden');
+            if (!win.classList.contains('hidden')) document.getElementById('janserik-input').focus();
+        }
+        function openChatWithPrompt(promptText) {
+            document.getElementById('janserik-chat-window').classList.remove('hidden');
+            document.getElementById('janserik-input').value = promptText;
+            sendChatMessage(promptText);
+        }
+        function setChatRole(role) {
+            currentChatRole = role;
+            document.querySelectorAll('.chat-role-btn').forEach(btn => {
+                btn.className = btn.textContent.trim() === role
+                    ? 'chat-role-btn px-2.5 py-1 rounded-lg bg-sage-600 text-white font-bold'
+                    : 'chat-role-btn px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 font-semibold';
+            });
+            showToast(`Сұхбат рөлі: ${role}`);
+        }
+        function sendQuickChat(text) { sendChatMessage(text); }
+        function handleChatSubmit(e) {
+            e.preventDefault();
+            const input = document.getElementById('janserik-input');
+            const text = input.value.trim();
+            if (!text) return;
+            input.value = '';
+            sendChatMessage(text);
+        }
+        function appendChatBubble(sender, text, isLoading = false) {
+            const container = document.getElementById('janserik-messages');
+            const div = document.createElement('div');
+            if (sender === 'user') {
+                div.className = 'ml-8 bg-sage-600 text-white p-3 rounded-2xl rounded-tr-none text-sm';
+                div.textContent = text;
+            } else {
+                div.className = 'mr-4 bg-sage-100/90 dark:bg-slate-700 text-slate-800 dark:text-slate-100 p-3.5 rounded-2xl rounded-tl-none text-sm space-y-2';
+                if (isLoading) {
+                    div.id = 'janserik-typing';
+                    div.innerHTML = `<span class="inline-flex items-center gap-1.5 text-xs text-sage-700 dark:text-sage-300 font-semibold"><i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i> Жансерік ойлануда...</span>`;
+                } else {
+                    div.innerHTML = `<div>${text.replace(/\n/g, '<br>')}</div>
+                        <div class="flex justify-end pt-1">
+                            <button onclick="speakText(this.parentElement.previousElementSibling.innerText)" class="inline-flex items-center gap-1 text-[11px] font-bold text-sage-700 dark:text-sage-300 hover:underline">
+                                <i data-lucide="volume-2" class="w-3 h-3"></i> Тыңдау
+                            </button>
+                        </div>`;
+                }
+            }
+            container.appendChild(div);
+            lucide.createIcons();
+            container.scrollTop = container.scrollHeight;
+            return div;
+        }
+
+        function getFallbackPsychologyResponse(userMsg, role) {
+            const m = userMsg.toLowerCase();
+            if (m.includes('буллинг') || m.includes('мазақ') || m.includes('қорла')) {
+                return `Сенің бұл жағдаймен бөліскенің өте дұрыс. Буллингке сен ешқашан кінәлі емессің!\n1. Міндетті түрде сенімді ересекке (ата-анаңа, сынып жетекшісіне немесе мектеп психологына) айт.\n2. Интернетте болса — скриншот жасап сақта.\n3. Тәулік бойы жұмыс істейтін тегін 111 сенім телефонына хабарлас. 💚`;
+            }
+            if (m.includes('емтихан') || m.includes('стресс') || m.includes('қобалж')) {
+                return `Емтихан алдында қобалжу — қалыпты реакция. Дәл қазір 4 секунд мұрынмен терең дем ал, 4 секунд ұста, 6 секунд ауызбен баяу шығар. Өзіңе: «Мен дайындалдым, қолымнан келгенше тырысамын» деп айт.`;
+            }
+            return `Сені мұқият тыңдап тұрмын. Өз сезімдеріңді ашық айту — ішкі жеңілдіктің алғашқы қадамы. Дәл қазір терең тыныс алып, «Көңіл күй күнделігіне» ойыңды жазып көр немесе мектеп психологына анонимді сұрақ қалдыр.`;
+        }
+
+        async function sendChatMessage(userText) {
+            appendChatBubble('user', userText);
+            const typingEl = appendChatBubble('bot', '', true);
+            const systemPrompt = `Сен — «Жан Жылуы» қазақтілді білім беру психологиялық платформасының «Жансерік» атты мейірімді, кәсіби педагог-психолог AI көмекшісісің. Пайдаланушы рөлі: ${currentChatRole}. Тек таза, жылы қазақ тілінде жауап бер. Қауіпті жағдайда 111 сенім телефонын ескерт.`;
+            chatHistory.push({ role: 'user', parts: [{ text: userText }] });
+
+            const apiKey = "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+            let replyText = null;
+
+            for (let attempt = 0; attempt < 3; attempt++) {
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ contents: chatHistory.slice(-8), systemInstruction: { parts: [{ text: systemPrompt }] } })
+                    });
+                    if (response.ok) {
+                        const data = await response.json();
+                        replyText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+                        if (replyText) break;
+                    }
+                } catch (err) {}
+                await new Promise(r => setTimeout(r, Math.pow(2, attempt) * 1000));
+            }
+            if (typingEl) typingEl.remove();
+            if (!replyText) replyText = getFallbackPsychologyResponse(userText, currentChatRole);
+            chatHistory.push({ role: 'model', parts: [{ text: replyText }] });
+            appendChatBubble('bot', replyText);
+        }
+
+        // ==================== 10. ПРОФИЛАКТИКА: 15 ТАҚЫРЫПТЫ БАСҚАРУ ====================
+        let activePreventionId = PREVENTION_LESSONS[0].id;
+
+        function renderPreventionTabs(filterText = '') {
+            const tabsEl = document.getElementById('prevention-tabs');
+            tabsEl.innerHTML = '';
+            const q = filterText.trim().toLowerCase();
+
+            PREVENTION_LESSONS.filter(l => l.title.toLowerCase().includes(q) || l.summary.toLowerCase().includes(q)).forEach(lesson => {
+                const isSelected = lesson.id === activePreventionId;
+                const btn = document.createElement('button');
+                btn.className = isSelected
+                    ? 'p-3 rounded-xl bg-sage-600 text-white text-xs font-bold text-left shadow-sm transition flex items-center justify-between gap-2'
+                    : 'p-3 rounded-xl bg-beige-50 dark:bg-slate-800 hover:bg-sage-100 text-slate-700 dark:text-slate-200 border border-beige-200 dark:border-slate-700 text-xs font-semibold text-left transition flex items-center justify-between gap-2';
+                btn.innerHTML = `<span>${lesson.title}</span><i data-lucide="play" class="w-3.5 h-3.5 shrink-0 opacity-75"></i>`;
+                btn.onclick = () => selectPreventionLesson(lesson.id);
+                tabsEl.appendChild(btn);
+            });
+            lucide.createIcons();
+        }
+
+        function filterPreventionTopics(val) {
+            renderPreventionTabs(val);
+        }
+
+        function selectPreventionLesson(id) {
+            activePreventionId = id;
+            const lesson = PREVENTION_LESSONS.find(l => l.id === id);
+            if (!lesson) return;
+
+            renderPreventionTabs(document.getElementById('prevention-filter-input')?.value || '');
+
+            document.getElementById('lesson-title').textContent = lesson.title;
+            document.getElementById('lesson-duration').textContent = lesson.duration;
+            document.getElementById('lesson-summary').textContent = lesson.summary;
+
+            const wrapper = document.getElementById('video-player-wrapper');
+            if (lesson.youtubeId) {
+                wrapper.innerHTML = `<iframe class="w-full h-full" src="https://www.youtube.com/embed/${lesson.youtubeId}" title="${lesson.title}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+            } else {
+                wrapper.innerHTML = `
+                    <div class="w-full h-full bg-gradient-to-br from-sage-800 via-slate-900 to-sage-900 text-white p-5 sm:p-7 flex flex-col justify-between gap-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="px-3 py-1 rounded-full bg-white/15 text-[11px] font-bold">Интерактивті бейнеконспект • ${lesson.num}/15</span>
+                            <button onclick="speakText(\`${lesson.title}. ${lesson.keyPoints.join(' ')}\`)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sage-500 hover:bg-sage-400 text-xs font-bold">
+                                <i data-lucide="volume-2" class="w-4 h-4"></i> Дәрісті тыңдау
+                            </button>
+                        </div>
+                        <div class="space-y-2 my-auto">
+                            <h4 class="font-display font-bold text-base sm:text-xl text-sage-200">${lesson.title}</h4>
+                            <ul class="space-y-2 text-xs sm:text-sm text-slate-200">
+                                ${lesson.keyPoints.map(pt => `<li class="flex items-start gap-2"><span class="text-sage-400 font-bold">✓</span><span>${pt}</span></li>`).join('')}
+                            </ul>
+                        </div>
+                        <div class="text-[11px] text-slate-400">Төмендегі өріс арқылы осы тақырыпқа YouTube сілтемесін немесе MP4 видео жүктей аласыз.</div>
+                    </div>
+                `;
+            }
+
+            document.getElementById('lesson-quiz-count').textContent = `${lesson.quiz.length} сұрақ`;
+            const quizContainer = document.getElementById('lesson-quiz-container');
+            quizContainer.innerHTML = '';
+            document.getElementById('lesson-quiz-result').classList.add('hidden');
+
+            lesson.quiz.forEach((qItem, qIdx) => {
+                const qDiv = document.createElement('div');
+                qDiv.className = 'p-3.5 rounded-2xl bg-beige-50 dark:bg-slate-900/70 border border-beige-200 dark:border-slate-700 space-y-2';
+                qDiv.innerHTML = `
+                    <div class="font-bold text-xs sm:text-sm">${qIdx + 1}. ${qItem.q}</div>
+                    <div class="space-y-1.5">
+                        ${qItem.opts.map((opt, oIdx) => `
+                            <label class="flex items-center gap-2 p-2 rounded-xl hover:bg-white dark:hover:bg-slate-800 cursor-pointer text-xs">
+                                <input type="radio" name="lquiz_${qIdx}" value="${oIdx}" class="accent-sage-600">
+                                <span>${opt}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                    <div id="lquiz_fb_${qIdx}" class="hidden text-[11px] font-bold pt-1"></div>
+                `;
+                quizContainer.appendChild(qDiv);
+            });
+            lucide.createIcons();
+        }
+
+        function loadCustomYoutube() {
+            const url = document.getElementById('custom-youtube-url').value.trim();
+            if (!url) return;
+            const match = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+            if (!match) { showToast('Дұрыс YouTube сілтемесін енгізіңіз!', 'error'); return; }
+            const lesson = PREVENTION_LESSONS.find(l => l.id === activePreventionId);
+            if (lesson) lesson.youtubeId = match[1];
+            selectPreventionLesson(activePreventionId);
+            document.getElementById('custom-youtube-url').value = '';
+            showToast('YouTube бейнесабағы қосылды!');
+        }
+
+        function loadLocalVideoFile(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const blobUrl = URL.createObjectURL(file);
+            document.getElementById('video-player-wrapper').innerHTML = `<video controls autoplay class="w-full h-full object-contain bg-black"><source src="${blobUrl}" type="${file.type}"></video>`;
+            showToast(`«${file.name}» видеосы жүктелді!`);
+        }
+
+        function gradeLessonQuiz() {
+            const lesson = PREVENTION_LESSONS.find(l => l.id === activePreventionId);
+            if (!lesson) return;
+            let correct = 0, answered = 0;
+
+            lesson.quiz.forEach((qItem, qIdx) => {
+                const selected = document.querySelector(`input[name="lquiz_${qIdx}"]:checked`);
+                const fb = document.getElementById(`lquiz_fb_${qIdx}`);
+                fb.classList.remove('hidden');
+                if (selected) {
+                    answered++;
+                    if (parseInt(selected.value, 10) === qItem.ans) {
+                        correct++;
+                        fb.className = 'text-[11px] font-bold pt-1 text-emerald-600';
+                        fb.textContent = '✓ Дұрыс жауап!';
+                    } else {
+                        fb.className = 'text-[11px] font-bold pt-1 text-rose-600';
+                        fb.textContent = `✕ Қате. Дұрыс жауап: ${qItem.opts[qItem.ans]}`;
+                    }
+                }
+            });
+
+            if (answered < lesson.quiz.length) { showToast('Барлық сұрақтарға жауап беріңіз!', 'error'); return; }
+
+            const percent = Math.round((correct / lesson.quiz.length) * 100);
+            const resBox = document.getElementById('lesson-quiz-result');
+            resBox.classList.remove('hidden');
+            resBox.innerHTML = `
+                <div class="flex items-center justify-between">
+                    <span class="font-display font-bold text-base">Нәтиже: ${percent}%</span>
+                    <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-sage-200 text-sage-900">${correct} / ${lesson.quiz.length} дұрыс</span>
+                </div>
+                <p class="text-xs text-slate-600 dark:text-slate-300">${percent >= 80 ? 'Тамаша нәтиже! Тақырыпты өте жақсы меңгердіңіз.' : 'Жақсы талпыныс! Қате жіберген сұрақтарды қайта қарап шығыңыз.'}</p>
+            `;
+
+            const logs = getStorage('diag_results', []);
+            logs.unshift({
+                student: 'Оқушы (Профилактика)',
+                testTitle: `Сабақ тесті: ${lesson.title}`,
+                level: `${percent}% (${correct}/${lesson.quiz.length})`,
+                score: `${percent}%`,
+                date: new Date().toLocaleDateString('kk-KZ')
+            });
+            setStorage('diag_results', logs);
+        }
+
+        // ==================== 11. МЕДИТАЦИЯ: АУДИО ЖҮКТЕУ ЖӘНЕ ДИКТОР МӘТІНДЕРІ ====================
+        function loadCustomMeditationAudio(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const url = URL.createObjectURL(file);
+            const audioEl = document.getElementById('custom-meditation-audio');
+            audioEl.src = url;
+            document.getElementById('custom-audio-filename').textContent = `Жүктелді: ${file.name}`;
+            document.getElementById('custom-audio-player-box').classList.remove('hidden');
+            audioEl.play().catch(() => {});
+            showToast('Медитация аудиосы жүктелді! Төмендегі фондық әуенді де қатар қоса аласыз.');
+        }
+
+        function renderMeditationScripts() {
+            const grid = document.getElementById('meditation-scripts-grid');
+            grid.innerHTML = '';
+            MEDITATION_SCRIPTS.forEach(sc => {
+                const card = document.createElement('div');
+                card.className = 'card-surface bg-white dark:bg-slate-800 p-5 sm:p-6 border border-beige-200 dark:border-slate-700 shadow-sm flex flex-col justify-between space-y-4';
+                card.innerHTML = `
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="px-2.5 py-1 rounded-full bg-blush-100 text-rose-900 text-[11px] font-bold">${sc.duration}</span>
+                            <button onclick="copyTextToClipboard(\`${sc.text}\`, 'Диктор мәтіні көшірілді!')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-beige-100 dark:bg-slate-700 hover:bg-sage-100 text-xs font-bold">
+                                <i data-lucide="copy" class="w-3.5 h-3.5"></i> Көшіру
+                            </button>
+                        </div>
+                        <h4 class="font-display font-bold text-lg text-sage-700 dark:text-sage-300">${sc.title}</h4>
+                        <div class="p-3.5 rounded-2xl bg-beige-50 dark:bg-slate-900/70 text-xs sm:text-sm text-slate-700 dark:text-slate-200 whitespace-pre-line leading-relaxed max-h-60 overflow-y-auto">${sc.text}</div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+            lucide.createIcons();
+        }
+
+        // Тыныс алу анимациясы
+        let breathRunning = false;
+        function toggleBreathing() {
+            if (breathRunning) { resetBreathing(); return; }
+            breathRunning = true;
+            document.getElementById('btn-breath-toggle').textContent = 'Тоқтату';
+            runBreathCycle();
+        }
+        function resetBreathing() {
+            breathRunning = false;
+            const circle = document.getElementById('breath-circle');
+            circle.className = 'breath-circle w-36 h-36 rounded-full bg-gradient-to-br from-sage-500 to-sage-600 text-white flex flex-col items-center justify-center shadow-lg p-4';
+            document.getElementById('breath-phase-text').textContent = 'Дайынсыз ба?';
+            document.getElementById('breath-counter').textContent = '●';
+            document.getElementById('btn-breath-toggle').textContent = 'Жаттығуды бастау';
+        }
+        function runBreathCycle() {
+            if (!breathRunning) return;
+            const mode = document.getElementById('breathing-mode').value;
+            const circle = document.getElementById('breath-circle');
+            const phaseText = document.getElementById('breath-phase-text');
+            const counter = document.getElementById('breath-counter');
+            const steps = mode === '478'
+                ? [{ label: 'Дем алыңыз', sec: 4, cls: 'breath-inhale' }, { label: 'Ұстаңыз', sec: 7, cls: 'breath-hold' }, { label: 'Дем шығарыңыз', sec: 8, cls: 'breath-exhale' }]
+                : [{ label: 'Дем алыңыз', sec: 4, cls: 'breath-inhale' }, { label: 'Ұстаңыз', sec: 4, cls: 'breath-hold' }, { label: 'Дем шығарыңыз', sec: 4, cls: 'breath-exhale' }, { label: 'Үзіліс', sec: 4, cls: 'breath-exhale' }];
+            let stepIdx = 0;
+            function nextStep() {
+                if (!breathRunning) return;
+                const s = steps[stepIdx];
+                phaseText.textContent = s.label;
+                circle.classList.remove('breath-inhale', 'breath-hold', 'breath-exhale');
+                circle.classList.add(s.cls);
+                let rem = s.sec;
+                counter.textContent = rem;
+                const tick = setInterval(() => {
+                    if (!breathRunning) { clearInterval(tick); return; }
+                    rem--;
+                    if (rem > 0) counter.textContent = rem;
+                    else { clearInterval(tick); stepIdx = (stepIdx + 1) % steps.length; nextStep(); }
+                }, 1000);
+            }
+            nextStep();
+        }
+
+        // Таймер
+        let medSeconds = 180, medInterval = null;
+        function updateTimerDisplay() {
+            document.getElementById('meditation-timer-display').textContent = `${String(Math.floor(medSeconds / 60)).padStart(2, '0')}:${String(medSeconds % 60).padStart(2, '0')}`;
+        }
+        function setMeditationMinutes(mins) {
+            clearInterval(medInterval); medInterval = null; medSeconds = mins * 60;
+            document.getElementById('btn-timer-toggle').textContent = 'Бастау';
+            updateTimerDisplay();
+        }
+        function toggleMeditationTimer() {
+            if (medInterval) { clearInterval(medInterval); medInterval = null; document.getElementById('btn-timer-toggle').textContent = 'Жалғастыру'; return; }
+            document.getElementById('btn-timer-toggle').textContent = 'Кідірту';
+            medInterval = setInterval(() => {
+                if (medSeconds > 0) { medSeconds--; updateTimerDisplay(); }
+                else { clearInterval(medInterval); medInterval = null; document.getElementById('btn-timer-toggle').textContent = 'Бастау'; showToast('Релаксация уақыты аяқталды! 🌸'); }
+            }, 1000);
+        }
+        function resetMeditationTimer() { setMeditationMinutes(3); }
+
+        // Web Audio API фондық әуен
+        let audioCtx = null, activeSoundNode = null, currentSoundType = null;
+        function stopAmbientSound() {
+            if (activeSoundNode) { try { activeSoundNode.stop(); activeSoundNode.disconnect(); } catch (e) {} activeSoundNode = null; }
+            currentSoundType = null;
+            document.getElementById('ambient-status').textContent = 'Өшірулі';
+            document.querySelectorAll('.sound-btn').forEach(b => b.classList.remove('border-sage-600', 'bg-sage-100'));
+        }
+        function toggleAmbientSound(type) {
+            if (currentSoundType === type) { stopAmbientSound(); return; }
+            stopAmbientSound();
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+
+            if (type === 'rain' || type === 'waves') {
+                const bufferSize = audioCtx.sampleRate * 3;
+                const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+                const data = buffer.getChannelData(0);
+                let lastOut = 0.0;
+                for (let i = 0; i < bufferSize; i++) {
+                    const white = Math.random() * 2 - 1;
+                    data[i] = (lastOut + (0.04 * white)) / 1.04;
+                    lastOut = data[i];
+                    data[i] *= type === 'rain' ? 0.25 : 0.4;
+                }
+                const noise = audioCtx.createBufferSource();
+                noise.buffer = buffer; noise.loop = true;
+                const filter = audioCtx.createBiquadFilter();
+                filter.type = 'lowpass'; filter.frequency.value = type === 'rain' ? 950 : 420;
+                const gain = audioCtx.createGain(); gain.gain.value = 0.35;
+                noise.connect(filter); filter.connect(gain); gain.connect(audioCtx.destination);
+                noise.start(); activeSoundNode = noise;
+            } else {
+                const osc = audioCtx.createOscillator();
+                osc.type = 'sine'; osc.frequency.value = 432;
+                const gain = audioCtx.createGain(); gain.gain.value = 0.08;
+                osc.connect(gain); gain.connect(audioCtx.destination);
+                osc.start(); activeSoundNode = osc;
+            }
+            currentSoundType = type;
+            document.getElementById('ambient-status').textContent = 'Ойнатылуда ♪';
+            document.getElementById('sound-' + type)?.classList.add('border-sage-600', 'bg-sage-100');
+        }
+
+        // ==================== 12. ПСИХОДИАГНОСТИКА, ГИДТЕР, ӘДІСТЕМЕЛІК ҚОРЖЫН ====================
+        let activeDiagTest = null;
+        function renderDiagnosticsList() {
+            const grid = document.getElementById('diagnostics-list');
+            grid.innerHTML = '';
+            DIAGNOSTIC_TESTS.forEach(test => {
+                const card = document.createElement('div');
+                card.className = 'card-surface card-hover bg-white dark:bg-slate-800 p-6 border border-beige-200 dark:border-slate-700 shadow-sm flex flex-col justify-between space-y-4';
+                card.innerHTML = `
+                    <div class="space-y-2.5">
+                        <span class="inline-block px-3 py-1 rounded-full bg-sage-100 dark:bg-sage-900/50 text-sage-700 dark:text-sage-300 text-[11px] font-bold">${test.badge}</span>
+                        <h3 class="font-display font-bold text-lg">${test.title}</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">${test.desc}</p>
+                    </div>
+                    <div class="pt-2 flex items-center justify-between">
+                        <span class="text-xs text-slate-400">${test.questions.length} сұрақ</span>
+                        <button onclick="startDiagnosticTest('${test.id}')" class="btn-primary px-4 py-2 rounded-xl bg-sage-600 hover:bg-sage-700 text-white text-xs font-bold transition">Тестті бастау</button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+        function startDiagnosticTest(testId) {
+            activeDiagTest = DIAGNOSTIC_TESTS.find(t => t.id === testId);
+            if (!activeDiagTest) return;
+            document.getElementById('diagnostics-list').classList.add('hidden');
+            document.getElementById('active-diagnostic-box').classList.remove('hidden');
+            document.getElementById('diag-result-panel').classList.add('hidden');
+            document.getElementById('diag-active-title').textContent = activeDiagTest.title;
+            document.getElementById('diag-active-desc').textContent = `${activeDiagTest.badge} • ${activeDiagTest.desc}`;
+            const qContainer = document.getElementById('diag-questions-container');
+            qContainer.innerHTML = '';
+            activeDiagTest.questions.forEach((qText, idx) => {
+                const div = document.createElement('div');
+                div.className = 'p-4 rounded-2xl bg-beige-50 dark:bg-slate-900/60 border border-beige-200 dark:border-slate-700 space-y-3';
+                div.innerHTML = `
+                    <div class="font-bold text-sm sm:text-base">${idx + 1}. ${qText}</div>
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-2">
+                        ${activeDiagTest.scale.map(sOpt => `<label class="flex items-center gap-2 p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-beige-200 dark:border-slate-700 hover:border-sage-500 cursor-pointer text-xs font-semibold"><input type="radio" name="diag_q_${idx}" value="${sOpt.score}" class="accent-sage-600"><span>${sOpt.label}</span></label>`).join('')}
+                    </div>
+                `;
+                qContainer.appendChild(div);
+            });
+        }
+        function closeDiagnosticTest() {
+            document.getElementById('active-diagnostic-box').classList.add('hidden');
+            document.getElementById('diagnostics-list').classList.remove('hidden');
+        }
+        function submitDiagnosticTest() {
+            if (!activeDiagTest) return;
+            let total = 0;
+            for (let i = 0; i < activeDiagTest.questions.length; i++) {
+                const checked = document.querySelector(`input[name="diag_q_${i}"]:checked`);
+                if (!checked) { showToast(`${i + 1}-сұраққа жауап беріңіз!`, 'error'); return; }
+                total += parseInt(checked.value, 10);
+            }
+            const maxScore = activeDiagTest.questions.length * activeDiagTest.scale[0].score;
+            const evaluation = activeDiagTest.evaluate(total);
+            const studentName = document.getElementById('diag-student-name').value.trim() || 'Анонимді қатысушы';
+            const resPanel = document.getElementById('diag-result-panel');
+            resPanel.classList.remove('hidden');
+            resPanel.innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-sage-700 dark:text-sage-300">Бағдарлық нәтиже</span>
+                    <span class="px-3 py-1 rounded-full bg-white dark:bg-slate-800 text-xs font-bold">Жалпы балл: ${total} / ${maxScore}</span>
+                </div>
+                <h4 class="font-display font-extrabold text-xl ${evaluation.color}">${evaluation.level}</h4>
+                <p class="text-sm text-slate-700 dark:text-slate-200 leading-relaxed">${evaluation.advice}</p>
+                <div class="pt-2 flex flex-wrap gap-2">
+                    <button onclick="openChatWithPrompt('Мен «${activeDiagTest.title}» тестін тапсырдым, нәтижем: ${evaluation.level}. Маған қандай кеңес бересің?')" class="btn-primary inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-sage-600 text-white text-xs font-bold">
+                        <i data-lucide="bot" class="w-4 h-4"></i> Нәтижені «Жансерікпен» талқылау
+                    </button>
+                </div>
+            `;
+            lucide.createIcons();
+            const logs = getStorage('diag_results', []);
+            logs.unshift({ student: studentName, testTitle: activeDiagTest.title, level: evaluation.level, score: `${total}/${maxScore}`, date: new Date().toLocaleDateString('kk-KZ') });
+            setStorage('diag_results', logs);
+            showToast('Тест нәтижесі есептелді!');
+        }
+
+        function renderGuides(list, containerId, badgeBg) {
+            const grid = document.getElementById(containerId);
+            grid.innerHTML = '';
+            list.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'card-surface card-hover bg-white dark:bg-slate-800 p-6 border border-beige-200 dark:border-slate-700 shadow-sm flex flex-col justify-between space-y-4';
+                card.innerHTML = `
+                    <div class="space-y-2.5">
+                        <span class="inline-block px-3 py-1 rounded-full ${badgeBg} text-[11px] font-bold">${item.tag}</span>
+                        <h3 class="font-display font-bold text-lg">${item.title}</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">${item.summary}</p>
+                    </div>
+                    <div class="pt-2 flex items-center justify-between">
+                        <button onclick="openMaterialModal(\`${item.title}\`, '${item.tag}', \`${item.fullText}\`)" class="inline-flex items-center gap-1 text-xs font-bold text-sage-700 dark:text-sage-300 hover:underline">
+                            Толық оқу <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                        </button>
+                        <button onclick="speakText(\`${item.title}. ${item.fullText}\`)" class="p-2 rounded-xl bg-beige-100 dark:bg-slate-700 hover:bg-sage-100" title="Дауыстап оқу">
+                            <i data-lucide="volume-2" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        let currentToolkitFilter = 'Барлығы';
+        function filterToolkit(category) {
+            currentToolkitFilter = category;
+            document.querySelectorAll('.toolkit-filter-btn').forEach(btn => {
+                btn.className = btn.textContent.includes(category)
+                    ? 'toolkit-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-sage-600 text-white'
+                    : 'toolkit-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white dark:bg-slate-800';
+            });
+            renderToolkit();
+        }
+
+        function renderToolkit() {
+            const grid = document.getElementById('toolkit-grid');
+            grid.innerHTML = '';
+            const items = currentToolkitFilter === 'Барлығы' ? TOOLKIT_ITEMS : TOOLKIT_ITEMS.filter(i => i.category === currentToolkitFilter);
+            items.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'card-surface card-hover bg-white dark:bg-slate-800 p-6 border border-sage-200/80 dark:border-slate-700 shadow-sm flex flex-col justify-between space-y-4';
+                card.innerHTML = `
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-full bg-sage-100 dark:bg-sage-900/50 text-sage-800 dark:text-sage-200 text-[11px] font-bold">${item.category}</span>
+                            <span class="text-[11px] text-slate-400 font-semibold">${item.age}</span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg">${item.title}</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">${item.desc}</p>
+                    </div>
+                    <div class="pt-3 border-t border-beige-100 dark:border-slate-700 flex items-center justify-between gap-2">
+                        <button onclick="openMaterialModal(\`${item.title}\`, '${item.category} • ${item.age}', \`${item.content}\`)" class="btn-primary inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-sage-600 hover:bg-sage-700 text-white text-xs font-bold">
+                            <i data-lucide="file-text" class="w-4 h-4"></i> Толық бағдарламаны ашу / PDF
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+            lucide.createIcons();
+        }
+
+        function openMaterialModal(title, subtitle, content) {
+            document.getElementById('print-modal-title').textContent = title;
+            document.getElementById('print-area').innerHTML = `
+                <div class="border-b pb-3 mb-3">
+                    <div class="text-xs font-bold text-sage-700 uppercase">«ЖАН ЖЫЛУЫ» — Педагог-психолог әдістемелік базасы</div>
+                    <h2 class="font-display font-bold text-xl mt-1">${title}</h2>
+                    <div class="text-xs text-slate-500 mt-0.5">${subtitle}</div>
+                </div>
+                <div class="whitespace-pre-line text-sm leading-relaxed">${content}</div>
+            `;
+            document.getElementById('print-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+        function closePrintModal() { document.getElementById('print-modal').classList.add('hidden'); }
+
+        // ==================== 13. КӨҢІЛ КҮЙ КҮНДЕЛІГІ, ОЙЫНДАР, ПСИХОЛОГ ПАНЕЛІ ====================
+        let selectedMood = null;
+        const MOOD_ADVICE_MAP = {
+            'Қуанышты': 'Керемет! Осы қуанышты сәтіңмен жақындарыңмен бөліс және күніңді жақсы істермен жалғастыр.',
+            'Тыныш': 'Ішкі тепе-теңдік — ең үлкен байлық. Бұл күй жаңа нәрселерді үйренуге өте қолайлы.',
+            'Шаршаңқы': 'Өзіңе аздап демалыс бер: таза ауада серуенде, су іш және бүгін ертерек ұйықтауға тырыс.',
+            'Мазасыз': 'Уайымдау — қалыпты сезім. «Медитация» бөліміндегі тыныс алу жаттығуын 2 минут жасап көр.',
+            'Мұңды': 'Мұңаюға да құқығың бар. Сүйікті әуеніңді тыңда, сенетін адамыңмен сөйлес — сен жалғыз емессің.',
+            'Ашулы': 'Ашуды басу үшін 10-ға дейін санап, терең тыныс ал. Ойды қағазға жазу көмектеседі.'
+        };
+        function selectMood(moodName, emoji) {
+            selectedMood = { mood: moodName, emoji };
+            document.querySelectorAll('.mood-btn').forEach(btn => {
+                btn.classList.toggle('border-sage-600', btn.innerText.includes(moodName));
+                btn.classList.toggle('bg-sage-100', btn.innerText.includes(moodName));
+            });
+            const supportBox = document.getElementById('mood-support-box');
+            supportBox.classList.remove('hidden');
+            supportBox.innerHTML = `<strong class="text-sage-700 dark:text-sage-300">${emoji} ${moodName} күйге арналған кеңес:</strong> <p class="text-xs mt-1">${MOOD_ADVICE_MAP[moodName]}</p>`;
+        }
+        function saveMoodEntry() {
+            if (!selectedMood) { showToast('Алдымен көңіл күй эмодзиін таңдаңыз!', 'error'); return; }
+            const note = document.getElementById('mood-note').value.trim();
+            const list = getStorage('moods', []);
+            list.unshift({ mood: selectedMood.mood, emoji: selectedMood.emoji, note: note || 'Жазбасыз белгіленді', date: new Date().toLocaleString('kk-KZ', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) });
+            setStorage('moods', list);
+            document.getElementById('mood-note').value = '';
+            renderMoodHistory();
+            showToast('Көңіл күй жазбасы сақталды!');
+        }
+        function renderMoodHistory() {
+            const list = getStorage('moods', []);
+            const container = document.getElementById('mood-history-list');
+            container.innerHTML = list.length === 0 ? '<p class="text-xs text-slate-400">Әзірге жазбалар жоқ.</p>' : '';
+            list.slice(0, 6).forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'p-2.5 rounded-xl bg-beige-50 dark:bg-slate-900/70 flex items-start justify-between gap-2 text-xs';
+                div.innerHTML = `<div><span class="text-base mr-1.5">${item.emoji}</span><strong>${item.mood}:</strong> <span class="text-slate-600 dark:text-slate-300">${item.note}</span></div><span class="text-[10px] text-slate-400 shrink-0">${item.date}</span>`;
+                container.appendChild(div);
+            });
+        }
+
+        let emotionIdx = 0, emotionScore = 0;
+        function renderEmotionGame() {
+            const item = EMOTION_SCENARIOS[emotionIdx % EMOTION_SCENARIOS.length];
+            document.getElementById('emotion-scenario').textContent = item.text;
+            const fb = document.getElementById('emotion-feedback');
+            fb.classList.add('hidden');
+            const optsBox = document.getElementById('emotion-options');
+            optsBox.innerHTML = '';
+            item.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-blush-200 dark:border-slate-600 hover:bg-blush-100 text-xs font-bold text-left transition';
+                btn.textContent = opt;
+                btn.onclick = () => {
+                    fb.classList.remove('hidden');
+                    if (idx === item.correct) {
+                        emotionScore += 10;
+                        document.getElementById('emotion-game-score').textContent = `Ұпай: ${emotionScore}`;
+                        fb.className = 'text-xs font-semibold text-emerald-700 dark:text-emerald-400';
+                        fb.textContent = `✓ Дұрыс! ${item.tip}`;
+                        setTimeout(() => { emotionIdx++; renderEmotionGame(); }, 2200);
+                    } else {
+                        fb.className = 'text-xs font-semibold text-rose-600';
+                        fb.textContent = 'Қайта ойланып көріңіз.';
+                    }
+                };
+                optsBox.appendChild(btn);
+            });
+        }
+
+        let puzzleTarget = [], puzzleCurrent = [];
+        function initPuzzleGame() {
+            const sentence = PUZZLE_SENTENCES[Math.floor(Math.random() * PUZZLE_SENTENCES.length)];
+            puzzleTarget = [...sentence]; puzzleCurrent = [];
+            const shuffled = [...sentence].sort(() => Math.random() - 0.5);
+            const piecesBox = document.getElementById('puzzle-pieces');
+            const assembledBox = document.getElementById('puzzle-assembled');
+            document.getElementById('puzzle-status').textContent = '';
+            assembledBox.innerHTML = '<span class="text-xs text-slate-400">Сөздерді ретімен таңдаңыз...</span>';
+            piecesBox.innerHTML = '';
+            shuffled.forEach(word => {
+                const btn = document.createElement('button');
+                btn.className = 'px-3 py-1.5 rounded-xl bg-sage-100 dark:bg-slate-700 hover:bg-sage-200 text-sage-900 dark:text-white text-xs font-bold transition';
+                btn.textContent = word;
+                btn.onclick = () => {
+                    if (word === puzzleTarget[puzzleCurrent.length]) {
+                        puzzleCurrent.push(word);
+                        btn.disabled = true; btn.classList.add('opacity-30');
+                        assembledBox.innerHTML = puzzleCurrent.map(w => `<span class="px-2.5 py-1 rounded-lg bg-sage-600 text-white text-xs font-bold">${w}</span>`).join('');
+                        if (puzzleCurrent.length === puzzleTarget.length) document.getElementById('puzzle-status').textContent = '🎉 Керемет! Ресурстық сөйлем құрастырылды!';
+                    } else {
+                        showToast('Бұл сөз басқа орында тұр!', 'error');
+                    }
+                };
+                piecesBox.appendChild(btn);
+            });
+        }
+
+        let psychLoggedIn = false;
+        function loginPsychologist(isDemo = false) {
+            if (isDemo || document.getElementById('psych-pass-input').value === '2026') {
+                psychLoggedIn = true;
+                document.getElementById('psych-login-card').classList.add('hidden');
+                document.getElementById('psych-dashboard-content').classList.remove('hidden');
+                renderPsychologistDashboard();
+                showToast('Психолог кабинетіне сәтті кірдіңіз');
+            } else {
+                showToast('Құпиясөз қате! Әдепкі код: 2026', 'error');
+            }
+        }
+        function renderPsychologistDashboard() {
+            if (!psychLoggedIn) return;
+            const tests = getStorage('diag_results', []);
+            const moods = getStorage('moods', []);
+            const anons = getStorage('anon_questions', []);
+            document.getElementById('stat-tests-count').textContent = tests.length;
+            document.getElementById('stat-moods-count').textContent = moods.length;
+            document.getElementById('stat-anon-count').textContent = anons.length;
+
+            document.getElementById('psych-results-table').innerHTML = tests.length === 0
+                ? '<p class="text-xs text-slate-400">Нәтижелер әлі жоқ.</p>'
+                : tests.map(r => `<div class="p-3.5 rounded-2xl bg-beige-50 dark:bg-slate-900/70 border border-beige-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-2 text-xs"><div><div class="font-bold text-sm">${r.student} — <span class="text-sage-700 dark:text-sage-300">${r.testTitle}</span></div><div class="text-slate-600 dark:text-slate-400 mt-0.5">Қорытынды: <strong>${r.level}</strong></div></div><div class="text-right"><span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 font-bold">${r.score}</span><div class="text-[10px] text-slate-400 mt-1">${r.date}</div></div></div>`).join('');
+
+            document.getElementById('psych-anon-list').innerHTML = anons.length === 0
+                ? '<p class="text-xs text-slate-400">Анонимді сұрақтар жоқ.</p>'
+                : anons.map((a, idx) => `<div class="p-3.5 rounded-2xl bg-beige-50 dark:bg-slate-900/70 border border-beige-200 dark:border-slate-700 space-y-2 text-xs"><div class="flex justify-between font-bold"><span class="text-rose-700 dark:text-blush-200">${a.code} (${a.role})</span><span class="text-slate-400">${a.date}</span></div><p class="text-slate-800 dark:text-slate-200">«${a.text}»</p>${a.answer ? `<div class="p-2 rounded-xl bg-sage-100 dark:bg-slate-800"><strong>Жауап берілді:</strong> ${a.answer}</div>` : `<div class="flex gap-1.5"><input type="text" id="reply_input_${idx}" placeholder="Жауап жазыңыз..." class="flex-1 px-2.5 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-sage-200 text-xs"><button onclick="replyAnonymous(${idx})" class="px-3 py-1.5 rounded-xl bg-sage-600 text-white font-bold">Жауап</button></div>`}</div>`).join('');
+        }
+        function replyAnonymous(idx) {
+            const ans = document.getElementById(`reply_input_${idx}`)?.value.trim();
+            if (!ans) return;
+            const list = getStorage('anon_questions', []);
+            if (list[idx]) { list[idx].answer = ans; setStorage('anon_questions', list); renderPsychologistDashboard(); showToast('Жауап сақталды!'); }
+        }
+        function exportPsychReport() {
+            const tests = getStorage('diag_results', []);
+            openMaterialModal('Педагог-психологтың диагностикалық есебі', `Күні: ${new Date().toLocaleDateString('kk-KZ')}`, tests.map((t, i) => `${i + 1}. ${t.student} | ${t.testTitle} | ${t.level} (${t.score}) — ${t.date}`).join('\n') || 'Деректер жоқ.');
+        }
+
+        // ==================== 14. ИНИЦИАЛИЗАЦИЯ ====================
+        window.onload = function () {
+            initDefaultData();
+            lucide.createIcons();
+            navigateTo('home');
+            renderPreventionTabs();
+            selectPreventionLesson(PREVENTION_LESSONS[0].id);
+            renderDiagnosticsList();
+            renderMeditationScripts();
+            renderGuides(PARENTS_GUIDES, 'parents-guides-grid', 'bg-blush-100 text-rose-800');
+            renderGuides(TEACHERS_GUIDES, 'teachers-guides-grid', 'bg-amber-100 text-amber-900');
+            renderToolkit();
+            renderMoodHistory();
+            renderEmotionGame();
+            initPuzzleGame();
+        };
+    </script>
+</body>
+</html>
